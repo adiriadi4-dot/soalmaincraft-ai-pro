@@ -3,55 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SoalCraft AI Pro — Generator Soal, Kisi-Kisi & Kartu Soal Otomatis</title>
+    <title>SoalCraft AI Pro v3 — Generator Soal, Kisi-Kisi & Kartu Soal Otomatis</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- KaTeX for Math Rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-    <!-- SheetJS for Excel Export -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
-        }
-        .exam-paper {
-            font-family: 'Times New Roman', Times, serif;
-            color: #000;
-            line-height: 1.5;
-        }
-        .exam-paper h1, .exam-paper h2, .exam-paper h3 {
-            font-family: 'Times New Roman', Times, serif;
-        }
-        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .exam-paper { font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.5; }
+        .exam-paper h1, .exam-paper h2, .exam-paper h3 { font-family: 'Times New Roman', Times, serif; }
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            #print-area, #print-area * {
-                visibility: visible;
-            }
-            #print-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                margin: 0;
-                padding: 15mm;
-                background: white !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-            .no-print {
-                display: none !important;
-            }
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 15mm; background: white !important; box-shadow: none !important; border: none !important; }
+            .no-print { display: none !important; }
         }
-        
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -60,20 +29,19 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- ================= GATEKEEPER / LOGIN SCREEN ================= -->
+    <!-- GATEKEEPER / LOGIN SCREEN -->
     <div id="auth-screen" class="fixed inset-0 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-indigo-100 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-violet-500 to-amber-400"></div>
-            
             <div class="flex flex-col items-center text-center mb-6">
                 <div class="bg-indigo-600 p-3.5 rounded-2xl shadow-lg mb-3">
                     <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
                 </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">SoalCraft <span class="text-indigo-600">AI Pro</span></h1>
-                <p class="text-xs text-slate-500 mt-1">Aplikasi Generator Asesmen Kurikulum Merdeka, Kisi-Kisi & Kartu Soal</p>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">SoalCraft <span class="text-indigo-600">AI Pro</span> <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full align-middle">v3.0</span></h1>
+                <p class="text-xs text-slate-500 mt-1">Aplikasi Generator Asesmen Kurikulum Merdeka (Deep Learning), KBC Kemenag, Kisi-Kisi & Kartu Soal</p>
             </div>
 
-            <form onsubmit="handleLogin(event)" class="space-y-4">
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Pembelian (Lynk.id / Winme)</label>
                     <div class="relative">
@@ -91,10 +59,10 @@
                 </div>
 
                 <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
-                    Email tidak terdaftar atau Kode Aktivasi salah! Pastikan menggunakan email yang dipakai saat checkout.
+                    Email tidak terdaftar atau Kode Aktivasi salah! Pastikan menggunakan email valid dan kode aktivasi yang benar.
                 </div>
 
-                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm cursor-pointer">
                     <span>Aktifkan & Masuk Aplikasi</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -109,9 +77,8 @@
         </div>
     </div>
 
-    <!-- ================= MAIN APP WORKSPACE ================= -->
+    <!-- MAIN APP WORKSPACE -->
     <div id="app-wrapper" class="hidden flex-col min-h-screen">
-        <!-- Navbar -->
         <header class="bg-indigo-950 text-white shadow-lg sticky top-0 z-40 no-print">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
@@ -138,13 +105,10 @@
             </div>
         </header>
 
-        <!-- Main Container -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
-            <!-- Left Sidebar: Configuration Form (5 cols) -->
+            <!-- Left Sidebar -->
             <div class="lg:col-span-5 space-y-5 no-print">
-                
-                <!-- Card 1: Identitas Kop Ujian -->
+                <!-- Card 1: Identitas Kop -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-2">
@@ -155,82 +119,84 @@
                     </div>
                     <div id="kop-fields" class="space-y-3 text-sm">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Yayasan / Dinas Pendidikan</label>
-                            <input type="text" id="kop-yayasan" value="PEMERINTAH PROVINSI / YAYASAN PENDIDIKAN" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Yayasan / Dinas Pendidikan / Kemenag</label>
+                            <input type="text" id="kop-yayasan" value="PEMERINTAH PROVINSI / YAYASAN PENDIDIKAN" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Satuan Pendidikan</label>
-                                <input type="text" id="kop-sekolah" value="SMA NEGERI / SWASTA NUSANTARA" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Satuan Pendidikan / Madrasah</label>
+                                <input type="text" id="kop-sekolah" value="SMA NEGERI / MADRASAH ALIYAH" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Asesmen</label>
-                                <input type="text" id="kop-ujian" value="ASESMEN SUMATIF AKHIR SEMESTER" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <input type="text" id="kop-ujian" value="ASESMEN SUMATIF AKHIR SEMESTER" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Ajaran</label>
-                                <input type="text" id="kop-ta" value="2026/2027" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <input type="text" id="kop-ta" value="2026/2027" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Alokasi Waktu</label>
-                                <input type="text" id="kop-waktu" value="90 Menit" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <input type="text" id="kop-waktu" value="90 Menit" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Guru Penyusun</label>
-                                <input type="text" id="kop-guru" value="Nama Guru Penyusun, S.Pd." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <input type="text" id="kop-guru" value="Nama Guru Penyusun, S.Pd." oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card 2: Parameter Kurikulum & Materi -->
+                <!-- Card 2: Parameter Kurikulum & Pendekatan -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
                     <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-2">
                         <i data-lucide="book-open-check" class="w-4 h-4 text-indigo-600"></i>
-                        2. Spesifikasi Kurikulum & Materi
+                        2. Kurikulum, Pendekatan & Materi
                     </h2>
-                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Kurikulum & Pendekatan Pembelajaran</label>
+                        <select id="input-kurikulum" onchange="renderDocument()" class="w-full px-3 py-2 border border-indigo-300 bg-indigo-50/40 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-xs font-bold text-indigo-950">
+                            <option value="Kurikulum Merdeka — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)" selected>Kurikulum Merdeka — Pendekatan Deep Learning (Pembelajaran Mendalam)</option>
+                            <option value="Kurikulum Berbasis Cinta (KBC) Kemenag — Pendekatan Deep Learning & Moderasi Beragama">Kurikulum Berbasis Cinta (KBC) Kemenag — Pendekatan Deep Learning</option>
+                            <option value="Kurikulum Merdeka Standar (Capaian Pembelajaran & Profil Pelajar Pancasila)">Kurikulum Merdeka Standar (CP & P5)</option>
+                            <option value="Standar Asesmen Nasional / AKM (Literasi & Numerasi)">Standar Asesmen Nasional / AKM (Literasi & Numerasi)</option>
+                        </select>
+                    </div>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Mata Pelajaran</label>
-                            <input type="text" id="input-mapel" value="Ilmu Pengetahuan Alam (Fisika)" placeholder="Contoh: Matematika, Bahasa Indonesia..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <input type="text" id="input-mapel" value="Ilmu Pengetahuan Alam (Fisika)" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Jenjang / Fase / Kelas</label>
-                            <select id="input-kelas" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-                                <option value="SD / Fase B (Kelas IV)">SD / Fase B (Kelas IV)</option>
-                                <option value="SD / Fase C (Kelas VI)">SD / Fase C (Kelas VI)</option>
-                                <option value="SMP / Fase D (Kelas IX)">SMP / Fase D (Kelas IX)</option>
-                                <option value="SMA / Fase E (Kelas X)" selected>SMA / Fase E (Kelas X)</option>
-                                <option value="SMA / Fase F (Kelas XI)">SMA / Fase F (Kelas XI)</option>
-                                <option value="SMA / Fase F (Kelas XII)">SMA / Fase F (Kelas XII)</option>
+                            <select id="input-kelas" onchange="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option value="SD / MI / Fase B (Kelas IV)">SD / MI / Fase B (Kelas IV)</option>
+                                <option value="SD / MI / Fase C (Kelas VI)">SD / MI / Fase C (Kelas VI)</option>
+                                <option value="SMP / MTs / Fase D (Kelas IX)">SMP / MTs / Fase D (Kelas IX)</option>
+                                <option value="SMA / MA / Fase E (Kelas X)" selected>SMA / MA / Fase E (Kelas X)</option>
+                                <option value="SMA / MA / Fase F (Kelas XI)">SMA / MA / Fase F (Kelas XI)</option>
+                                <option value="SMA / MA / Fase F (Kelas XII)">SMA / MA / Fase F (Kelas XII)</option>
                             </select>
                         </div>
                     </div>
-
                     <div class="text-sm">
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Topik / Capaian Pembelajaran (CP) / TP</label>
                         <input type="text" id="input-topik" value="Besaran, Satuan, Pengukuran, dan Energi Terbarukan" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
-
                     <div class="text-sm">
-                        <div class="flex justify-between items-center mb-1">
-                            <label class="block text-xs font-semibold text-slate-600">Ringkasan Materi / Teks Sumber (Opsional)</label>
-                            <span class="text-[11px] text-slate-400">Tempel rangkuman materi</span>
-                        </div>
-                        <textarea id="input-materi" rows="3" placeholder="Masukkan ringkasan materi, teks bacaan, atau biarkan kosong..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-xs">Besaran pokok dan turunan dalam SI, analisis dimensi, ketelitian alat ukur jangka sorong dan mikrometer sekrup, aturan angka penting, serta penerapan konversi energi terbarukan dalam kehidupan sehari-hari.</textarea>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Ringkasan Materi / Teks Sumber (Opsional)</label>
+                        <textarea id="input-materi" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-xs">Besaran pokok dan turunan dalam SI, analisis dimensi, ketelitian alat ukur jangka sorong dan mikrometer sekrup, aturan angka penting, serta penerapan konversi energi terbarukan dalam kehidupan sehari-hari.</textarea>
                     </div>
                 </div>
 
-                <!-- Card 3: Komposisi Bentuk & Level Kognitif -->
+                <!-- Card 3: Komposisi Soal -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
                     <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-2">
                         <i data-lucide="sliders" class="w-4 h-4 text-indigo-600"></i>
                         3. Struktur & Level Kognitif Soal
                     </h2>
-
                     <div class="grid grid-cols-3 gap-2.5 text-sm">
                         <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                             <label class="block text-[11px] font-bold text-slate-700 mb-1">Pilihan Ganda</label>
@@ -245,39 +211,35 @@
                             <input type="number" id="jml-esai" value="2" min="0" max="15" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-center font-bold text-indigo-700">
                         </div>
                     </div>
-
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Proporsi Kognitif (Bloom)</label>
                             <select id="input-kognitif" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs font-medium">
                                 <option value="Standar AKM (20% LOTS, 50% MOTS, 30% HOTS)">Standar AKM (20% C1-C2, 50% C3, 30% C4-C6)</option>
-                                <option value="Dominan HOTS (10% LOTS, 30% MOTS, 60% HOTS)" selected>Dominan HOTS (60% C4-C6 + Stimulus)</option>
+                                <option value="Dominan HOTS & Deep Learning (10% LOTS, 30% MOTS, 60% HOTS)" selected>Dominan HOTS & Deep Learning (60% C4-C6)</option>
                                 <option value="Diagnostik Dasar (50% LOTS, 40% MOTS, 10% HOTS)">Diagnostik Dasar (LOTS - MOTS)</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Opsi Jawaban PG</label>
-                            <select id="input-opsi" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs font-medium">
-                                <option value="5">5 Opsi (A, B, C, D, E - SMA/SMK)</option>
-                                <option value="4">4 Opsi (A, B, C, D - SD/SMP)</option>
+                            <select id="input-opsi" onchange="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs font-medium">
+                                <option value="5">5 Opsi (A, B, C, D, E - SMA/MA/SMK)</option>
+                                <option value="4">4 Opsi (A, B, C, D - SD/MI/SMP/MTs)</option>
                             </select>
                         </div>
                     </div>
-
                     <div class="flex items-center justify-between pt-1">
                         <label class="inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="check-stimulus" checked class="sr-only peer">
-                            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 relative"></div>
+                            <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 relative"></div>
                             <span class="ml-2 text-xs font-medium text-slate-700">Wajib Stimulus Kontekstual</span>
                         </label>
                         <label class="inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="check-latex" checked class="sr-only peer">
-                            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 relative"></div>
+                            <input type="checkbox" id="check-latex" checked onchange="renderDocument()" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 relative"></div>
                             <span class="ml-2 text-xs font-medium text-slate-700">Rumus LaTeX</span>
                         </label>
                     </div>
-
-                    <!-- Generate Button -->
                     <button onclick="handleGenerateTrigger()" id="btn-generate" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2">
                         <i data-lucide="wand-2" class="w-5 h-5"></i>
                         <span>Buat Paket Soal Lengkap</span>
@@ -285,12 +247,9 @@
                 </div>
             </div>
 
-            <!-- Right Panel: Workspace & Multi-Format Export (7 cols) -->
+            <!-- Right Panel -->
             <div class="lg:col-span-7 flex flex-col space-y-4">
-                
-                <!-- Export & Action Toolbar -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
-                    <!-- View Tabs -->
                     <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
                         <button onclick="switchTab('naskah')" id="tab-naskah" class="tab-btn px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition">Naskah Siswa</button>
                         <button onclick="switchTab('kisi')" id="tab-kisi" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Kisi-Kisi</button>
@@ -298,15 +257,14 @@
                         <button onclick="switchTab('kunci')" id="tab-kunci" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Kunci & Rubrik</button>
                     </div>
 
-                    <!-- Multi-Format Export Buttons -->
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="window.print()" title="Cetak Kertas / Simpan PDF" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
+                        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
                             <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / PDF
                         </button>
-                        <button onclick="exportToWord()" title="Unduh Microsoft Word (.doc)" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
+                        <button onclick="exportToWord()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition shadow-sm" title="Unduh file Word siap cetak rapi">
                             <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Word (.doc)
                         </button>
-                        <button onclick="exportToExcel()" title="Unduh Excel Kisi-Kisi & Bank Soal (.xlsx)" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
+                        <button onclick="exportToExcel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition shadow-sm">
                             <i data-lucide="table" class="w-3.5 h-3.5"></i> Excel (.xlsx)
                         </button>
                         <div class="relative inline-block text-left">
@@ -314,7 +272,10 @@
                                 <span>Lainnya</span>
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                             </button>
-                            <div id="more-export-menu" class="hidden origin-top-right absolute right-0 mt-2 w-48 rounded-xl shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50 py-1 text-xs">
+                            <div id="more-export-menu" class="hidden origin-top-right absolute right-0 mt-2 w-56 rounded-xl shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50 py-1 text-xs">
+                                <button onclick="exportAllBundleWord()" class="w-full text-left px-4 py-2 text-indigo-700 font-bold hover:bg-indigo-50 flex items-center gap-2">
+                                    <i data-lucide="files" class="w-3.5 h-3.5 text-indigo-600"></i> Word Paket Lengkap (4-in-1)
+                                </button>
                                 <button onclick="exportToHTML()" class="w-full text-left px-4 py-2 text-slate-700 hover:bg-slate-100 flex items-center gap-2">
                                     <i data-lucide="globe" class="w-3.5 h-3.5 text-indigo-600"></i> File Web (.html)
                                 </button>
@@ -332,11 +293,8 @@
                     </div>
                 </div>
 
-                <!-- Interactive Quick Tools Bar -->
                 <div class="flex items-center justify-between px-2 text-xs text-slate-500 no-print">
-                    <div class="flex items-center gap-2">
-                        <span id="status-text" class="font-medium text-slate-600">Siap menyusun perangkat asesmen.</span>
-                    </div>
+                    <span id="status-text" class="font-medium text-slate-600">Siap menyusun perangkat asesmen.</span>
                     <div class="flex items-center gap-3">
                         <button onclick="shuffleQuestions()" class="hover:text-indigo-600 flex items-center gap-1 font-medium transition">
                             <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Acak Paket (A/B)
@@ -347,73 +305,61 @@
                     </div>
                 </div>
 
-                <!-- Document Preview / Print Canvas -->
-                <div id="print-area" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 min-h-[750px] exam-paper relative">
-                    <!-- Content injected dynamically -->
-                </div>
-
+                <div id="print-area" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 min-h-[750px] exam-paper relative"></div>
             </div>
         </main>
     </div>
 
-    <!-- ================= MODAL: DUAL ENGINE (TANPA API KEY / API KEY) ================= -->
+    <!-- DUAL ENGINE MODAL -->
     <div id="engine-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 no-print">
         <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                     <i data-lucide="cpu" class="w-5 h-5 text-indigo-600"></i> Pilih Metode Generate Soal (100% Gratis)
                 </h3>
-                <button onclick="closeDualEngineModal()" class="text-slate-400 hover:text-slate-600">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <button onclick="closeDualEngineModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-
-            <!-- Mode Selector Tabs -->
             <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-4 text-xs font-bold">
-                <button onclick="selectEngineTab('no-api')" id="btn-mode-noapi" class="py-2 px-3 rounded-lg bg-white text-indigo-700 shadow-sm transition">
-                    1. Mode Tanpa API Key (Copy-Paste)
-                </button>
-                <button onclick="selectEngineTab('with-api')" id="btn-mode-withapi" class="py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition">
-                    2. Mode Otomatis (Gemini API Key)
-                </button>
+                <button onclick="selectEngineTab('no-api')" id="btn-mode-noapi" class="py-2 px-3 rounded-lg bg-white text-indigo-700 shadow-sm transition">1. Mode Tanpa API Key (Copy-Paste)</button>
+                <button onclick="selectEngineTab('with-api')" id="btn-mode-withapi" class="py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition">2. Mode Otomatis (Gemini API Key)</button>
             </div>
 
-            <!-- Panel 1: Tanpa API Key (Copy-Paste AI Gratis) -->
             <div id="panel-no-api" class="space-y-3 text-xs">
                 <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-900 leading-relaxed">
                     <b>Cara Kerja Gratis Tanpa API Key:</b><br>
                     1. Klik <b>Salin Prompt Otomatis</b> di bawah ini.<br>
                     2. Tempel ke <b>Gemini (gemini.google.com)</b> atau <b>ChatGPT</b> versi gratis.<br>
-                    3. Salin hasil jawaban kode dari AI tersebut, lalu tempel ke kotak di bawah dan klik <b>Terapkan ke Lembar Ujian</b>.
+                    3. Salin seluruh jawaban dari AI tersebut (boleh langsung klik tombol <i>Copy</i> di Gemini/ChatGPT), lalu tempel ke kotak Langkah 2 dan klik <b>Terapkan ke Lembar Ujian</b>.
                 </div>
-
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label class="font-bold text-slate-700">Langkah 1: Prompt Siap Pakai Sesuai Pengaturan Anda</label>
-                        <button onclick="copySmartPrompt()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-lg font-bold flex items-center gap-1 transition">
+                        <label class="font-bold text-slate-700">Langkah 1: Prompt Siap Pakai Sesuai Kurikulum Anda</label>
+                        <button onclick="copySmartPrompt()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-lg font-bold flex items-center gap-1 transition cursor-pointer">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
                         </button>
                     </div>
                     <textarea id="generated-prompt-box" rows="4" readonly class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-[11px] text-slate-600"></textarea>
                 </div>
-
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Langkah 2: Tempel Hasil JSON dari Gemini / ChatGPT di Sini</label>
-                    <textarea id="paste-json-box" rows="5" placeholder='Tempel hasil kode JSON dari AI di sini (diawali tanda { dan diakhiri tanda })...' class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-[11px] focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="font-bold text-slate-700">Langkah 2: Tempel Hasil dari Gemini / ChatGPT di Sini</label>
+                        <button onclick="pasteFromClipboard()" class="text-indigo-600 hover:underline font-bold flex items-center gap-1">
+                            <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i> Tempel Otomatis
+                        </button>
+                    </div>
+                    <textarea id="paste-json-box" rows="5" placeholder='Tempel hasil jawaban dari Gemini/ChatGPT di sini (sistem otomatis membersihkan teks pengantar & rumus LaTeX)...' class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-[11px] focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                 </div>
-
                 <div class="flex justify-end gap-2 pt-2">
                     <button onclick="closeDualEngineModal()" class="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Tutup</button>
-                    <button onclick="applyPastedJSON()" class="px-4 py-2 font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow flex items-center gap-1.5">
+                    <button onclick="applyPastedJSON()" class="px-4 py-2 font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow flex items-center gap-1.5 cursor-pointer">
                         <i data-lucide="check-circle-2" class="w-4 h-4"></i> Terapkan ke Lembar Ujian
                     </button>
                 </div>
             </div>
 
-            <!-- Panel 2: Dengan Gemini API Key -->
             <div id="panel-with-api" class="hidden space-y-3 text-xs">
                 <p class="text-slate-600 leading-relaxed">
-                    Gunakan <b>Google Gemini API Key (Gratis di aistudio.google.com)</b> untuk membuat soal langsung di dalam aplikasi hanya dengan satu klik tanpa perlu pindah tab.
+                    Gunakan <b>Google Gemini API Key (Gratis di aistudio.google.com)</b> untuk membuat soal langsung di dalam aplikasi hanya dengan satu klik.
                 </p>
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Gemini API Key Anda</label>
@@ -427,7 +373,7 @@
                     </select>
                 </div>
                 <div class="flex justify-between items-center pt-2">
-                    <button onclick="clearApiKey()" class="text-rose-600 hover:underline font-semibold">Hapus API Key (Kembali ke Tanpa API)</button>
+                    <button onclick="clearApiKey()" class="text-rose-600 hover:underline font-semibold">Hapus API Key</button>
                     <div class="flex gap-2">
                         <button onclick="closeDualEngineModal()" class="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
                         <button onclick="saveApiKey()" class="px-4 py-2 font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow">Simpan & Aktifkan</button>
@@ -437,7 +383,7 @@
         </div>
     </div>
 
-    <!-- Edit Question Modal -->
+    <!-- EDIT MODAL -->
     <div id="edit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 no-print">
         <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
@@ -457,7 +403,7 @@
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Level Kognitif</label>
-                        <input type="text" id="edit-level" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg" placeholder="L3 / C4 (Menganalisis)">
+                        <input type="text" id="edit-level" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Skor Maksimal</label>
@@ -465,19 +411,19 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Indikator Soal (Untuk Kisi-Kisi)</label>
+                    <label class="block font-bold text-slate-700 mb-1">Indikator Soal</label>
                     <input type="text" id="edit-indikator" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Stimulus (Teks/Studi Kasus/Data)</label>
+                    <label class="block font-bold text-slate-700 mb-1">Stimulus</label>
                     <textarea id="edit-stimulus" rows="3" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg"></textarea>
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Pokok Pertanyaan (Stem)</label>
+                    <label class="block font-bold text-slate-700 mb-1">Pokok Pertanyaan</label>
                     <textarea id="edit-pertanyaan" rows="3" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg"></textarea>
                 </div>
-                <div id="edit-opsi-container" class="space-y-2">
-                    <label class="block font-bold text-slate-700">Pilihan Jawaban (Pisahkan tiap baris untuk Opsi A, B, C, D, E)</label>
+                <div>
+                    <label class="block font-bold text-slate-700">Pilihan Jawaban (Satu baris per opsi)</label>
                     <textarea id="edit-opsi" rows="5" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-mono"></textarea>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -491,7 +437,7 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Pembahasan / Pedoman Penskoran</label>
+                    <label class="block font-bold text-slate-700 mb-1">Pembahasan / Rubrik</label>
                     <textarea id="edit-pembahasan" rows="3" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg"></textarea>
                 </div>
             </div>
@@ -503,43 +449,26 @@
     </div>
 
     <script>
-        // =========================================================================
-        // PENGATURAN LISENSI & AKSES PEMBELI (EDIT BAGIAN INI SEBELUM DEPLOY)
-        // =========================================================================
-        // 1. KODE AKTIVASI UTAMA (Sertakan kode ini di file PDF panduan pembeli di Lynk.id / Winme)
-        const MASTER_PASSCODE = "SOALHOTS2026"; 
-
-        // 2. OPSIONAL: Daftar Email Pembeli Khusus (Kosongkan [] jika ingin SEMUA email valid 
-        //    bisa masuk asalkan memasukkan MASTER_PASSCODE yang benar)
-        //    Contoh jika ingin mengunci ke email tertentu saja:
-        //    const ALLOWED_EMAILS = ["pembeli1@gmail.com", "guru2@yahoo.com"];
-        const ALLOWED_EMAILS = []; 
-        // =========================================================================
+        const MASTER_PASSCODE = "SOALHOTS2026";
+        const ALLOWED_EMAILS = [];
 
         let currentTab = 'naskah';
         let paketKode = 'A';
-        
-        // Default High-Quality HOTS Dataset
+
         let examData = {
             questions: [
                 {
                     id: 1,
                     tipe: "PG",
                     materi: "Besaran, Satuan & Pengukuran",
-                    indikator: "Disajikan hasil pembacaan skala mikrometer sekrup pada pengukuran ketebalan pelat logam, peserta didik dapat menentukan hasil pengukuran beserta ketidakpastiannya secara tepat.",
+                    indikator: "Disajikan hasil pembacaan skala mikrometer sekrup pada pengukuran ketebalan pelat logam, peserta didik dapat menentukan hasil pengukuran secara tepat.",
                     level: "L2 / C3 (Menerapkan)",
-                    stimulus: "Seorang teknisi bengkel otomotif mengukur ketebalan kampas rem cakram menggunakan mikrometer sekrup dengan ketelitian $0,01\text{ mm}$. Skala utama menunjukkan angka $4,5\text{ mm}$ dan garis skala nonius yang berimpit tepat dengan garis horizontal skala utama adalah angka $28$.",
+                    stimulus: "Seorang teknisi bengkel otomotif mengukur ketebalan kampas rem cakram menggunakan mikrometer sekrup dengan ketelitian $0,01\\text{ mm}$. Skala utama menunjukkan angka $4,5\\text{ mm}$ dan garis skala nonius yang berimpit tepat dengan garis horizontal skala utama adalah angka $28$.",
                     pertanyaan: "Berdasarkan data pengukuran tersebut, ketebalan kampas rem cakram yang terukur adalah ....",
-                    opsi: [
-                        "$4,28\text{ mm}$",
-                        "$4,58\text{ mm}$",
-                        "$4,78\text{ mm}$",
-                        "$5,28\text{ mm}$",
-                        "$7,30\text{ mm}$"
-                    ],
+                    opsi: ["$4,28\\text{ mm}$", "$4,58\\text{ mm}$", "$4,78\\text{ mm}$", "$5,28\\text{ mm}$", "$7,30\\text{ mm}$"],
                     kunci: "C",
                     skor: 10,
-                    pembahasan: "Hasil pengukuran = Skala Utama + (Skala Nonius × $0,01\text{ mm}$) = $4,5\text{ mm} + (28 \times 0,01\text{ mm}) = 4,5 + 0,28 = 4,78\text{ mm}$."
+                    pembahasan: "Hasil pengukuran = Skala Utama + (Skala Nonius × $0,01\\text{ mm}$) = $4,5\\text{ mm} + (28 \\times 0,01\\text{ mm}) = 4,78\\text{ mm}$."
                 },
                 {
                     id: 2,
@@ -547,36 +476,30 @@
                     materi: "Energi Terbarukan & Efisiensi",
                     indikator: "Disajikan data spesifikasi panel surya rumah tangga, peserta didik dapat menganalisis kebutuhan luas panel minimum untuk memenuhi beban listrik harian.",
                     level: "L3 / C4 (Menganalisis)",
-                    stimulus: "Sebuah sekolah merencanakan pemasangan Pembangkit Listrik Tenaga Surya (PLTS) atap dengan efisiensi konversi panel sebesar $20\%$. Rata-rata intensitas radiasi matahari efektif di lokasi sekolah adalah $500\text{ W/m}^2$ selama $5\text{ jam}$ penyinaran optimal per hari.",
-                    pertanyaan: "Jika sekolah membutuhkan suplai energi listrik sebesar $15\text{ kWh}$ per hari dari PLTS tersebut, luas minimum permukaan panel surya yang harus dipasang adalah ....",
-                    opsi: [
-                        "$15\text{ m}^2$",
-                        "$20\text{ m}^2$",
-                        "$25\text{ m}^2$",
-                        "$30\text{ m}^2$",
-                        "$50\text{ m}^2$"
-                    ],
+                    stimulus: "Sebuah sekolah merencanakan pemasangan Pembangkit Listrik Tenaga Surya (PLTS) atap dengan efisiensi konversi panel sebesar $20\\%$. Rata-rata intensitas radiasi matahari efektif di lokasi sekolah adalah $500\\text{ W/m}^2$ selama $5\\text{ jam}$ penyinaran optimal per hari.",
+                    pertanyaan: "Jika sekolah membutuhkan suplai energi listrik sebesar $15\\text{ kWh}$ per hari dari PLTS tersebut, luas minimum permukaan panel surya yang harus dipasang adalah ....",
+                    opsi: ["$15\\text{ m}^2$", "$20\\text{ m}^2$", "$25\\text{ m}^2$", "$30\\text{ m}^2$", "$50\\text{ m}^2$"],
                     kunci: "D",
                     skor: 10,
-                    pembahasan: "Daya keluaran per $\text{m}^2$ = $20\% \times 500\text{ W/m}^2 = 100\text{ W/m}^2 = 0,1\text{ kW/m}^2$. Energi per $\text{m}^2$ per hari = $0,1\text{ kW/m}^2 \times 5\text{ jam} = 0,5\text{ kWh/m}^2$. Luas minimum = $15\text{ kWh} / 0,5\text{ kWh/m}^2 = 30\text{ m}^2$."
+                    pembahasan: "Daya keluaran = $20\\% \\times 500 = 100\\text{ W/m}^2 = 0,1\\text{ kW/m}^2$. Energi per hari = $0,1 \\times 5 = 0,5\\text{ kWh/m}^2$. Luas minimum = $15 / 0,5 = 30\\text{ m}^2$."
                 },
                 {
                     id: 3,
                     tipe: "PGK",
                     materi: "Aturan Angka Penting",
-                    indikator: "Disajikan hasil pengukuran panjang dan lebar sebidang tanah, peserta didik dapat mengevaluasi penulisan luas tanah berdasarkan aturan angka penting (Pilih 2 jawaban benar).",
+                    indikator: "Disajikan hasil pengukuran panjang dan lebar sebidang tanah, peserta didik dapat mengevaluasi penulisan luas tanah berdasarkan aturan angka penting.",
                     level: "L3 / C4 (Menganalisis)",
-                    stimulus: "Hasil pengukuran panjang dan lebar sebidang lahan praktikum pertanian berturut-turut adalah $12,50\text{ m}$ dan $8,2\text{ m}$.",
-                    pertanyaan: "Tentukan DUA pernyataan yang BENAR terkait hasil perhitungan luas lahan tersebut berdasarkan aturan angka penting! (Beri tanda centang pada 2 jawaban benar)",
+                    stimulus: "Hasil pengukuran panjang dan lebar sebidang lahan praktikum pertanian berturut-turut adalah $12,50\\text{ m}$ dan $8,2\\text{ m}$.",
+                    pertanyaan: "Tentukan DUA pernyataan yang BENAR terkait hasil perhitungan luas lahan tersebut berdasarkan aturan angka penting!",
                     opsi: [
-                        "Bilangan $12,50\text{ m}$ memiliki 4 angka penting sedangkan $8,2\text{ m}$ memiliki 2 angka penting",
-                        "Hasil perkalian matematis eksak sebelum pembulatan adalah $102,5\text{ m}^2$",
-                        "Penulisan luas lahan yang sesuai aturan angka penting adalah $102,50\text{ m}^2$",
-                        "Penulisan luas lahan yang sesuai aturan angka penting adalah $1,0 \times 10^2\text{ m}^2$"
+                        "Bilangan $12,50\\text{ m}$ memiliki 4 angka penting sedangkan $8,2\\text{ m}$ memiliki 2 angka penting",
+                        "Hasil perkalian matematis eksak sebelum pembulatan adalah $102,5\\text{ m}^2$",
+                        "Penulisan luas lahan yang sesuai aturan angka penting adalah $102,50\\text{ m}^2$",
+                        "Penulisan luas lahan yang sesuai aturan angka penting adalah $1,0 \\times 10^2\\text{ m}^2$"
                     ],
                     kunci: "A dan D",
                     skor: 15,
-                    pembahasan: "$12,50$ (4 AP) × $8,2$ (2 AP) = $102,5$. Menurut aturan perkalian angka penting, hasilnya dibulatkan menjadi 2 AP yaitu $1,0 \times 10^2\text{ m}^2$."
+                    pembahasan: "$12,50$ (4 AP) × $8,2$ (2 AP) = $102,5$, dibulatkan menjadi 2 AP yaitu $1,0 \\times 10^2\\text{ m}^2$."
                 },
                 {
                     id: 4,
@@ -584,21 +507,19 @@
                     materi: "Analisis Dimensi Fisika",
                     indikator: "Peserta didik dapat membuktikan kesetaraan dimensi antara usaha dan perubahan energi kinetik secara sistematis.",
                     level: "L2 / C3 (Menerapkan)",
-                    stimulus: "Dalam mekanika klasik, Teorema Usaha-Energi menyatakan bahwa usaha total yang dilakukan pada suatu benda sama dengan perubahan energi kinetiknya ($W = \Delta E_k$).",
-                    pertanyaan: "Buktikan melalui analisis dimensi bahwa besaran Usaha ($W = F \cdot s$) dan Energi Kinetik ($E_k = \frac{1}{2} m v^2$) memiliki dimensi yang identik!",
+                    stimulus: "Teorema Usaha-Energi menyatakan bahwa usaha total pada suatu benda sama dengan perubahan energi kinetiknya ($W = \\Delta E_k$).",
+                    pertanyaan: "Buktikan melalui analisis dimensi bahwa besaran Usaha ($W = F \\cdot s$) dan Energi Kinetik ($E_k = \\frac{1}{2} m v^2$) memiliki dimensi yang identik!",
                     opsi: [],
                     kunci: "Keduanya memiliki dimensi $[M][L]^2[T]^{-2}$.",
                     skor: 15,
-                    pembahasan: "Rubrik Skor (Maks 15): Menjabarkan dimensi Gaya $[M][L][T]^{-2}$ dan Usaha $[M][L]^2[T]^{-2}$ (7 poin), menjabarkan dimensi Energi Kinetik $[M]([L][T]^{-1})^2 = [M][L]^2[T]^{-2}$ (8 poin)."
+                    pembahasan: "Rubrik Skor (Maks 15): Menjabarkan dimensi Gaya $[M][L][T]^{-2}$ dan Usaha $[M][L]^2[T]^{-2}$ (7 poin), menjabarkan dimensi Energi Kinetik $[M][L]^2[T]^{-2}$ (8 poin)."
                 }
             ]
         };
 
-        // ================= AUTH & SESSION MANAGEMENT =================
-        document.addEventListener("DOMContentLoaded", () => {
-            lucide.createIcons();
+        function initApp() {
+            if (window.lucide) { window.lucide.createIcons(); }
             checkAuthStatus();
-            
             const savedKey = localStorage.getItem('soalcraft_gemini_key');
             if (savedKey) {
                 document.getElementById('gemini-api-key').value = savedKey;
@@ -607,12 +528,13 @@
                 updateEngineBadge(false);
             }
             renderDocument();
-        });
+        }
+
+        document.addEventListener("DOMContentLoaded", initApp);
 
         function checkAuthStatus() {
             const savedEmail = localStorage.getItem('soalcraft_user_email');
             const savedAuth = localStorage.getItem('soalcraft_auth_valid');
-            
             if (savedEmail && savedAuth === 'true') {
                 document.getElementById('auth-screen').classList.add('hidden');
                 document.getElementById('app-wrapper').classList.remove('hidden');
@@ -622,7 +544,7 @@
         }
 
         function handleLogin(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
             const passcodeInput = document.getElementById('login-passcode').value.trim().toUpperCase();
             const errorBox = document.getElementById('login-error');
@@ -648,24 +570,17 @@
             }
         }
 
-        // ================= DUAL ENGINE (NO-API & API) =================
         function updateEngineBadge(hasKey) {
-            const label = document.getElementById('engine-mode-label');
-            if (hasKey) {
-                label.textContent = "Mode AI: Otomatis (API Aktif)";
-            } else {
-                label.textContent = "Mode AI: Tanpa API Key";
-            }
+            document.getElementById('engine-mode-label').textContent = hasKey ? "Mode AI: Otomatis (API Aktif)" : "Mode AI: Tanpa API Key";
         }
 
         function openDualEngineModal() {
             document.getElementById('generated-prompt-box').value = buildPromptText();
             const hasKey = !!localStorage.getItem('soalcraft_gemini_key');
             selectEngineTab(hasKey ? 'with-api' : 'no-api');
-            
             document.getElementById('engine-modal').classList.remove('hidden');
             document.getElementById('engine-modal').classList.add('flex');
-            lucide.createIcons();
+            if (window.lucide) window.lucide.createIcons();
         }
 
         function closeDualEngineModal() {
@@ -693,6 +608,7 @@
         }
 
         function buildPromptText() {
+            const kurikulum = document.getElementById('input-kurikulum').value;
             const mapel = document.getElementById('input-mapel').value;
             const kelas = document.getElementById('input-kelas').value;
             const topik = document.getElementById('input-topik').value;
@@ -704,69 +620,127 @@
             const maxOpsi = document.getElementById('input-opsi').value;
             const useStimulus = document.getElementById('check-stimulus').checked;
 
-            return `Anda adalah pakar evaluasi pendidikan dan penulis soal standar AKM/Kurikulum Merdeka Indonesia.
-Buatkan paket instrumen asesmen lengkap dengan spesifikasi:
-- Mata Pelajaran: ${mapel}
-- Jenjang/Kelas: ${kelas}
-- Topik/CP: ${topik}
-- Referensi Materi: ${materi}
-- Jumlah Soal Pilihan Ganda (tipe: "PG"): ${jmlPg} butir (masing-masing ${maxOpsi} opsi jawaban)
-- Jumlah Soal Pilihan Ganda Kompleks (tipe: "PGK"): ${jmlPgk} butir (4 pernyataan, lebih dari 1 jawaban benar)
-- Jumlah Soal Uraian/Esai (tipe: "URAIAN"): ${jmlEsai} butir
-- Proporsi Level Kognitif: ${kognitif}
-- Stimulus Kontekstual: ${useStimulus ? 'Wajib sertakan stimulus bacaan/studi kasus/data pada soal HOTS' : 'Gunakan stimulus seperlunya'}
-- Jika melibatkan rumus matematika/sains, gunakan format LaTeX standar dengan tanda $...$.
+            let pedomanKurikulum = "";
+            if (kurikulum.includes("KBC")) {
+                pedomanKurikulum = "Integrasikan nilai-nilai Kurikulum Berbasis Cinta (KBC) Kemenag (cinta kepada Allah/Tuhan, sesama manusia, lingkungan, dan tanah air/moderasi beragama) serta prinsip Deep Learning (pembelajaran mendalam, reflektif, dan bermakna) ke dalam stimulus maupun konteks soal.";
+            } else if (kurikulum.includes("Deep Learning")) {
+                pedomanKurikulum = "Terapkan pendekatan Deep Learning (Mindful, Meaningful, dan Joyful Learning) pada Kurikulum Merdeka: buat stimulus fenomena nyata yang mengajak siswa bernalar kritis tingkat tinggi (HOTS), menghubungkan konsep lintas konteks, dan bermakna dalam kehidupan sehari-hari.";
+            } else {
+                pedomanKurikulum = "Sesuaikan dengan Capaian Pembelajaran (CP) Kurikulum Merdeka dan standar asesmen literasi/numerasi nasional.";
+            }
 
-Kelompokkan output HANYA dalam format JSON valid tanpa teks pengantar apa pun dengan struktur persis seperti ini:
-{
-  "questions": [
-    {
-      "id": 1,
-      "tipe": "PG",
-      "materi": "Sub-materi spesifik",
-      "indikator": "Disajikan ..., peserta didik dapat ...",
-      "level": "L3 / C4 (Menganalisis)",
-      "stimulus": "Teks stimulus kontekstual (kosongkan jika tidak perlu)",
-      "pertanyaan": "Pokok pertanyaan yang jelas",
-      "opsi": ["Teks opsi A", "Teks opsi B", "Teks opsi C", "Teks opsi D", "Teks opsi E"],
-      "kunci": "A",
-      "skor": 10,
-      "pembahasan": "Penjelasan lengkap alasan jawaban benar"
-    }
-  ]
-}`;
+            return "Anda adalah pakar evaluasi pendidikan Indonesia.\n" +
+                "Buatkan paket instrumen asesmen lengkap dengan spesifikasi:\n" +
+                "- Kurikulum & Pendekatan: " + kurikulum + "\n" +
+                "- Pedoman Khusus: " + pedomanKurikulum + "\n" +
+                "- Mata Pelajaran: " + mapel + "\n" +
+                "- Jenjang/Kelas: " + kelas + "\n" +
+                "- Topik/CP: " + topik + "\n" +
+                "- Referensi Materi: " + materi + "\n" +
+                "- Jumlah Soal Pilihan Ganda (tipe: \"PG\"): " + jmlPg + " butir (masing-masing " + maxOpsi + " opsi jawaban tanpa huruf A/B/C/D/E di awal teks opsi)\n" +
+                "- Jumlah Soal Pilihan Ganda Kompleks (tipe: \"PGK\"): " + jmlPgk + " butir (4 pernyataan, lebih dari 1 jawaban benar)\n" +
+                "- Jumlah Soal Uraian/Esai (tipe: \"URAIAN\"): " + jmlEsai + " butir\n" +
+                "- Proporsi Level Kognitif: " + kognitif + "\n" +
+                "- Stimulus Kontekstual: " + (useStimulus ? "Wajib sertakan stimulus bacaan/studi kasus/data" : "Gunakan stimulus seperlunya") + "\n\n" +
+                "ATURAN FORMAT OUTPUT (WAJIB DIPATUHI):\n" +
+                "1. Keluarkan HANYA kode JSON valid yang diawali { dan diakhiri } tanpa teks pengantar atau penutup.\n" +
+                "2. Jangan gunakan tanda kutip ganda (\") di dalam nilai teks; gunakan tanda kutip tunggal (') jika mengutip.\n" +
+                "3. Jika menulis rumus LaTeX, tulis dengan double backslash seperti \\\\frac{1}{2} atau \\\\text{m/s}.\n" +
+                "4. Gunakan struktur persis berikut:\n" +
+                "{\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"tipe\": \"PG\",\n      \"materi\": \"Sub-materi spesifik\",\n      \"indikator\": \"Disajikan ..., peserta didik dapat ...\",\n      \"level\": \"L3 / C4 (Menganalisis)\",\n      \"stimulus\": \"Teks stimulus kontekstual\",\n      \"pertanyaan\": \"Pokok pertanyaan yang jelas\",\n      \"opsi\": [\"Opsi pertama\", \"Opsi kedua\", \"Opsi ketiga\", \"Opsi keempat\", \"Opsi kelima\"],\n      \"kunci\": \"A\",\n      \"skor\": 10,\n      \"pembahasan\": \"Penjelasan lengkap\"\n    }\n  ]\n}";
         }
 
         function copySmartPrompt() {
             const box = document.getElementById('generated-prompt-box');
             box.select();
             navigator.clipboard.writeText(box.value).then(() => {
-                alert("Prompt berhasil disalin! Silakan tempel ke Gemini (gemini.google.com) atau ChatGPT, lalu tempel hasil JSON-nya di Langkah 2.");
+                alert("Prompt berhasil disalin! Tempel ke Gemini (gemini.google.com) atau ChatGPT, lalu tempel hasilnya di Langkah 2.");
             });
         }
 
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('paste-json-box').value = text;
+            } catch (err) {
+                alert("Klik di dalam kotak Langkah 2 lalu tekan Ctrl+V untuk menempel.");
+            }
+        }
+
+        function sanitizeAndParseAIJSON(inputText) {
+            let text = inputText.trim();
+            // Hapus blok markdown ```json ... ```
+            text = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+
+            // Ekstrak bagian mulai dari { pertama hingga } terakhir
+            const firstBrace = text.indexOf('{');
+            const lastBrace = text.lastIndexOf('}');
+            if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+                throw new Error("Tidak ditemukan struktur kurung kurawal { ... } dari jawaban AI. Pastikan seluruh jawaban AI ikut tersalin.");
+            }
+            text = text.substring(firstBrace, lastBrace + 1);
+
+            // Coba parse langsung terlebih dahulu
+            try {
+                return JSON.parse(text);
+            } catch (e1) {
+                // Perbaikan otomatis masalah umum JSON dari Gemini/ChatGPT:
+                // 1. Hapus trailing comma sebelum } atau ]
+                let fixed = text.replace(/,\s*([}\]])/g, '$1');
+                // 2. Perbaiki single backslash LaTeX yang tidak di-escape (\frac, \text, \sqrt, \alpha, \beta, \times, \Delta, \pi, \theta, \omega, \lambda, \mu, \rho, \sigma, \degree, \cdot, \approx, \leq, \geq, \neq, \pm, \sin, \cos, \tan, \log, \ln, \sum, \int)
+                fixed = fixed.replace(/\\(?!["\\/bfnrtu])/g, '\\\\');
+                // 3. Ganti newline mentah di dalam string dengan spasi
+                fixed = fixed.replace(/[\r\n]+/g, ' ');
+                try {
+                    return JSON.parse(fixed);
+                } catch (e2) {
+                    throw new Error("Struktur JSON dari AI terpotong atau tidak lengkap. Coba minta AI mengulangi atau kurangi jumlah soal per sesi (misal 5-10 soal per generate). Detail: " + e2.message);
+                }
+            }
+        }
+
         function applyPastedJSON() {
-            let raw = document.getElementById('paste-json-box').value.trim();
-            if (!raw) {
-                alert("Silakan tempel kode JSON hasil dari AI terlebih dahulu.");
+            const raw = document.getElementById('paste-json-box').value;
+            if (!raw.trim()) {
+                alert("Silakan tempel hasil jawaban dari Gemini atau ChatGPT terlebih dahulu di kotak Langkah 2.");
                 return;
             }
-            // Bersihkan markdown codeblock jika pengguna ikut menyalin ```json ... ```
-            raw = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-            
             try {
-                const parsed = JSON.parse(raw);
+                const parsed = sanitizeAndParseAIJSON(raw);
+                let questionsList = null;
+
                 if (parsed && Array.isArray(parsed.questions)) {
-                    examData = parsed;
+                    questionsList = parsed.questions;
+                } else if (Array.isArray(parsed)) {
+                    questionsList = parsed;
+                } else if (parsed && Array.isArray(parsed.soal)) {
+                    questionsList = parsed.soal;
+                }
+
+                if (questionsList && questionsList.length > 0) {
+                    // Normalisasi field agar selalu lengkap
+                    examData.questions = questionsList.map((q, idx) => ({
+                        id: q.id || (idx + 1),
+                        tipe: (q.tipe || "PG").toUpperCase(),
+                        materi: q.materi || document.getElementById('input-topik').value,
+                        indikator: q.indikator || "Peserta didik dapat menganalisis konsep pada materi yang disajikan.",
+                        level: q.level || "L3 / C4 (Menganalisis)",
+                        stimulus: q.stimulus || "",
+                        pertanyaan: q.pertanyaan || q.soal || "",
+                        opsi: Array.isArray(q.opsi) ? q.opsi.map(o => String(o).replace(/^[A-Ea-e][\.\)]\s*/, '')) : [],
+                        kunci: q.kunci || "A",
+                        skor: parseInt(q.skor) || 10,
+                        pembahasan: q.pembahasan || "-"
+                    }));
                     renderDocument();
                     closeDualEngineModal();
-                    document.getElementById('status-text').textContent = `Berhasil memuat ${examData.questions.length} butir soal lengkap!`;
+                    document.getElementById('paste-json-box').value = '';
+                    document.getElementById('status-text').textContent = "Sukses! " + examData.questions.length + " butir soal, kisi-kisi & kartu soal siap dicetak.";
                 } else {
-                    alert("Format JSON tidak sesuai struktur soal. Pastikan menyalin seluruh blok dari { hingga }.");
+                    alert("Data soal kosong atau tidak dikenali. Pastikan menyalin seluruh jawaban kode dari AI.");
                 }
-            } catch (e) {
-                alert("Gagal membaca JSON: " + e.message + "
-Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
+            } catch (err) {
+                alert(err.message);
             }
         }
 
@@ -775,7 +749,7 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
             if (key) {
                 localStorage.setItem('soalcraft_gemini_key', key);
                 updateEngineBadge(true);
-                alert("Gemini API Key berhasil disimpan! Sekarang tombol 'Buat Paket Soal Lengkap' akan berjalan otomatis.");
+                alert("Gemini API Key berhasil disimpan!");
                 closeDualEngineModal();
             }
         }
@@ -803,45 +777,38 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
             const prompt = buildPromptText();
 
             btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>Menyusun Soal HOTS & Kisi-Kisi...</span>`;
+            btn.innerHTML = '<span>Menyusun Soal HOTS & Kisi-Kisi...</span>';
             statusText.textContent = "Sedang memproses dengan Gemini AI...";
-            lucide.createIcons();
 
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+                const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         contents: [{ parts: [{ text: prompt }] }],
-                        generationConfig: {
-                            temperature: 0.7,
-                            responseMimeType: "application/json"
-                        }
+                        generationConfig: { temperature: 0.7, responseMimeType: "application/json" }
                     })
                 });
-
                 const data = await response.json();
                 if (data.error) throw new Error(data.error.message);
 
                 const rawText = data.candidates[0].content.parts[0].text;
-                const parsed = JSON.parse(rawText);
-                
+                const parsed = sanitizeAndParseAIJSON(rawText);
                 if (parsed && parsed.questions) {
                     examData = parsed;
                     renderDocument();
-                    statusText.textContent = `Berhasil membuat ${examData.questions.length} butir soal lengkap!`;
+                    statusText.textContent = "Berhasil membuat " + examData.questions.length + " butir soal lengkap!";
                 }
             } catch (err) {
                 alert("Gagal menghasilkan soal otomatis: " + err.message);
                 statusText.textContent = "Terjadi kesalahan saat generate.";
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="wand-2" class="w-5 h-5"></i><span>Buat Paket Soal Lengkap</span>`;
-                lucide.createIcons();
+                btn.innerHTML = '<i data-lucide="wand-2" class="w-5 h-5"></i><span>Buat Paket Soal Lengkap</span>';
+                if (window.lucide) window.lucide.createIcons();
             }
         }
 
-        // ================= DOCUMENT RENDERING & UI =================
         function toggleKopSection() {
             const fields = document.getElementById('kop-fields');
             const btn = document.getElementById('toggle-kop-btn');
@@ -865,7 +832,7 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.className = "tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
             });
-            document.getElementById(`tab-${tab}`).className = "tab-btn px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition";
+            document.getElementById("tab-" + tab).className = "tab-btn px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition";
             renderDocument();
         }
 
@@ -878,221 +845,127 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
             const guru = document.getElementById('kop-guru').value;
             const mapel = document.getElementById('input-mapel').value;
             const kelas = document.getElementById('input-kelas').value;
+            const kurikulum = document.getElementById('input-kurikulum').value.split('—')[0].trim();
 
-            return `
-                <div class="border-b-4 border-double border-black pb-3 mb-4 text-center">
-                    <div class="text-xs font-bold tracking-widest uppercase">${yayasan}</div>
-                    <div class="text-lg font-bold uppercase tracking-wide">${sekolah}</div>
-                    <div class="text-sm font-bold uppercase mt-0.5">${ujian} — TAHUN AJARAN ${ta}</div>
-                    ${judulDokumen ? `<div class="mt-1 inline-block px-3 py-0.5 bg-slate-100 border border-black text-xs font-bold uppercase">${judulDokumen}</div>` : ''}
-                </div>
-                <table class="w-full text-xs mb-5 border-collapse border border-black">
-                    <tr>
-                        <td class="border border-black px-2.5 py-1 font-bold w-1/6">Mata Pelajaran</td>
-                        <td class="border border-black px-2.5 py-1 w-2/6">: ${mapel}</td>
-                        <td class="border border-black px-2.5 py-1 font-bold w-1/6">Alokasi Waktu</td>
-                        <td class="border border-black px-2.5 py-1 w-2/6">: ${waktu}</td>
-                    </tr>
-                    <tr>
-                        <td class="border border-black px-2.5 py-1 font-bold">Kelas / Fase</td>
-                        <td class="border border-black px-2.5 py-1">: ${kelas}</td>
-                        <td class="border border-black px-2.5 py-1 font-bold">Paket Soal</td>
-                        <td class="border border-black px-2.5 py-1 font-bold">: PAKET ${paketKode}</td>
-                    </tr>
-                    <tr>
-                        <td class="border border-black px-2.5 py-1 font-bold">Penyusun</td>
-                        <td class="border border-black px-2.5 py-1">: ${guru}</td>
-                        <td class="border border-black px-2.5 py-1 font-bold">Nama Siswa</td>
-                        <td class="border border-black px-2.5 py-1">: ........................................</td>
-                    </tr>
-                </table>
-            `;
+            return '<div style="border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 12px; text-align: center;">' +
+                '<div style="font-size: 10pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">' + yayasan + '</div>' +
+                '<div style="font-size: 14pt; font-weight: bold; text-transform: uppercase;">' + sekolah + '</div>' +
+                '<div style="font-size: 11pt; font-weight: bold; text-transform: uppercase; margin-top: 2px;">' + ujian + ' — TAHUN AJARAN ' + ta + '</div>' +
+                (judulDokumen ? '<div style="margin-top: 4px; display: inline-block; padding: 2px 10px; background: #f1f5f9; border: 1px solid #000; font-size: 10pt; font-weight: bold; text-transform: uppercase;">' + judulDokumen + '</div>' : '') +
+                '</div>' +
+                '<table style="width: 100%; font-size: 10pt; margin-bottom: 14px; border-collapse: collapse; border: 1px solid #000;">' +
+                '<tr><td style="border: 1px solid #000; padding: 4px 6px; font-weight: bold; width: 17%;">Mata Pelajaran</td><td style="border: 1px solid #000; padding: 4px 6px; width: 33%;">: ' + mapel + '</td><td style="border: 1px solid #000; padding: 4px 6px; font-weight: bold; width: 17%;">Alokasi Waktu</td><td style="border: 1px solid #000; padding: 4px 6px; width: 33%;">: ' + waktu + '</td></tr>' +
+                '<tr><td style="border: 1px solid #000; padding: 4px 6px; font-weight: bold;">Kelas / Fase</td><td style="border: 1px solid #000; padding: 4px 6px;">: ' + kelas + '</td><td style="border: 1px solid #000; padding: 4px 6px; font-weight: bold;">Kurikulum</td><td style="border: 1px solid #000; padding: 4px 6px;">: ' + kurikulum + '</td></tr>' +
+                '<tr><td style="border: 1px solid #000; padding: 4px 6px; font-weight: bold;">Penyusun</td><td style="border: 1px solid #000; padding: 4px 6px;">: ' + guru + '</td><td style="border: 1px solid #000; padding: 4px 6px; font-weight: bold;">Nama / Paket</td><td style="border: 1px solid #000; padding: 4px 6px;">: ...................... (Paket ' + paketKode + ')</td></tr>' +
+                '</table>';
+        }
+
+        function buildNaskahHTML() {
+            const opsiLabels = ['A', 'B', 'C', 'D', 'E'];
+            const maxOpsi = parseInt(document.getElementById('input-opsi').value);
+            let html = getKopHTML('');
+            const pgList = examData.questions.filter(q => q.tipe === 'PG');
+            const pgkList = examData.questions.filter(q => q.tipe === 'PGK');
+            const uraianList = examData.questions.filter(q => q.tipe === 'URAIAN');
+            let counter = 1;
+
+            if (pgList.length > 0) {
+                html += '<h3 style="font-weight: bold; font-size: 11pt; text-transform: uppercase; margin-bottom: 8px; text-decoration: underline;">A. PILIHAN GANDA (Pilihlah satu jawaban yang paling tepat!)</h3>';
+                pgList.forEach(q => { html += renderQuestionBlock(q, counter++, examData.questions.indexOf(q), opsiLabels, maxOpsi, false); });
+            }
+            if (pgkList.length > 0) {
+                html += '<h3 style="font-weight: bold; font-size: 11pt; text-transform: uppercase; margin-top: 14px; margin-bottom: 8px; text-decoration: underline;">B. PILIHAN GANDA KOMPLEKS (Pilihlah jawaban benar sesuai petunjuk!)</h3>';
+                pgkList.forEach(q => { html += renderQuestionBlock(q, counter++, examData.questions.indexOf(q), opsiLabels, maxOpsi, true); });
+            }
+            if (uraianList.length > 0) {
+                html += '<h3 style="font-weight: bold; font-size: 11pt; text-transform: uppercase; margin-top: 14px; margin-bottom: 8px; text-decoration: underline;">C. URAIAN / ESAI (Jawablah pertanyaan berikut dengan jelas dan sistematis!)</h3>';
+                uraianList.forEach(q => { html += renderQuestionBlock(q, counter++, examData.questions.indexOf(q), opsiLabels, maxOpsi, false); });
+            }
+            return html;
+        }
+
+        function buildKisiHTML() {
+            let html = getKopHTML('KISI-KISI PENULISAN SOAL') +
+                '<table style="width: 100%; font-size: 10pt; border-collapse: collapse; border: 1px solid #000;"><thead><tr style="background: #e2e8f0; text-align: center; font-weight: bold;">' +
+                '<th style="border: 1px solid #000; padding: 6px; width: 35px;">No</th><th style="border: 1px solid #000; padding: 6px; width: 20%;">Materi Pokok</th><th style="border: 1px solid #000; padding: 6px;">Indikator Soal</th><th style="border: 1px solid #000; padding: 6px; width: 115px;">Level Kognitif</th><th style="border: 1px solid #000; padding: 6px; width: 75px;">Bentuk</th><th style="border: 1px solid #000; padding: 6px; width: 45px;">No. Soal</th></tr></thead><tbody>';
+            examData.questions.forEach((q, idx) => {
+                html += '<tr><td style="border: 1px solid #000; padding: 5px; text-align: center;">' + (idx + 1) + '</td><td style="border: 1px solid #000; padding: 5px; font-weight: bold;">' + q.materi + '</td><td style="border: 1px solid #000; padding: 5px;">' + q.indikator + '</td><td style="border: 1px solid #000; padding: 5px; text-align: center;">' + q.level + '</td><td style="border: 1px solid #000; padding: 5px; text-align: center;">' + q.tipe + '</td><td style="border: 1px solid #000; padding: 5px; text-align: center; font-weight: bold;">' + (idx + 1) + '</td></tr>';
+            });
+            html += '</tbody></table>';
+            return html;
+        }
+
+        function buildKartuHTML() {
+            const opsiLabels = ['A', 'B', 'C', 'D', 'E'];
+            const maxOpsi = parseInt(document.getElementById('input-opsi').value);
+            let html = getKopHTML('KARTU SOAL HOTS & INSTRUMEN TELAAH');
+            examData.questions.forEach((q, idx) => {
+                let opsiHtml = '';
+                if (q.opsi && q.opsi.length > 0) {
+                    opsiHtml = '<div style="margin-top: 6px; padding-left: 12px;">' + q.opsi.slice(0, maxOpsi).map((o, i) => '<div style="margin-bottom: 2px;">' + opsiLabels[i] + '. ' + o + '</div>').join('') + '</div>';
+                }
+                html += '<table style="width: 100%; border: 2px solid #000; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">' +
+                    '<tr style="background: #e2e8f0; font-weight: bold;"><td style="border: 1px solid #000; padding: 5px 8px;">KARTU SOAL NOMOR ' + (idx + 1) + ' (' + q.tipe + ')</td><td style="border: 1px solid #000; padding: 5px 8px; text-align: right;">LEVEL KOGNITIF: ' + q.level + '</td></tr>' +
+                    '<tr><td style="border: 1px solid #000; padding: 5px 8px; width: 55%;"><b>Materi:</b> ' + q.materi + '</td><td style="border: 1px solid #000; padding: 5px 8px; width: 45%;"><b>Bobot Skor:</b> ' + q.skor + ' Poin</td></tr>' +
+                    '<tr><td colspan="2" style="border: 1px solid #000; padding: 5px 8px;"><b>Indikator Soal:</b><br>' + q.indikator + '</td></tr>' +
+                    '<tr><td colspan="2" style="border: 1px solid #000; padding: 8px; background: #f8fafc;"><b>Rumusan Butir Soal:</b>' + (q.stimulus ? '<div style="margin-top: 4px; padding: 6px; border: 1px solid #64748b; font-style: italic; background: #fff;">' + q.stimulus + '</div>' : '') + '<div style="margin-top: 6px; font-weight: bold;">' + q.pertanyaan + '</div>' + opsiHtml + '</td></tr>' +
+                    '<tr style="background: #f1f5f9;"><td style="border: 1px solid #000; padding: 5px 8px;"><b>Kunci Jawaban:</b> ' + q.kunci + '</td><td style="border: 1px solid #000; padding: 5px 8px;"><b>Pembahasan:</b> ' + q.pembahasan + '</td></tr></table>';
+            });
+            return html;
+        }
+
+        function buildKunciHTML() {
+            const totalSkor = examData.questions.reduce((acc, q) => acc + (parseInt(q.skor) || 10), 0);
+            let html = getKopHTML('KUNCI JAWABAN, PEMBAHASAN & PEDOMAN PENSKORAN') +
+                '<div style="margin-bottom: 10px; padding: 6px 8px; border: 1px solid #000; background: #f8fafc; font-size: 10pt;"><b>Rumus Nilai Akhir:</b> Nilai = (Total Skor Perolehan / ' + totalSkor + ') &times; 100</div>' +
+                '<table style="width: 100%; font-size: 10pt; border-collapse: collapse; border: 1px solid #000;"><thead><tr style="background: #e2e8f0; font-weight: bold; text-align: center;">' +
+                '<th style="border: 1px solid #000; padding: 6px; width: 35px;">No</th><th style="border: 1px solid #000; padding: 6px; width: 65px;">Tipe</th><th style="border: 1px solid #000; padding: 6px; width: 90px;">Kunci</th><th style="border: 1px solid #000; padding: 6px;">Pembahasan / Rubrik Penilaian</th><th style="border: 1px solid #000; padding: 6px; width: 45px;">Skor</th></tr></thead><tbody>';
+            examData.questions.forEach((q, idx) => {
+                html += '<tr><td style="border: 1px solid #000; padding: 5px; text-align: center; font-weight: bold;">' + (idx + 1) + '</td><td style="border: 1px solid #000; padding: 5px; text-align: center;">' + q.tipe + '</td><td style="border: 1px solid #000; padding: 5px; text-align: center; font-weight: bold;">' + q.kunci + '</td><td style="border: 1px solid #000; padding: 5px;">' + q.pembahasan + '</td><td style="border: 1px solid #000; padding: 5px; text-align: center; font-weight: bold;">' + q.skor + '</td></tr>';
+            });
+            html += '</tbody></table>';
+            return html;
         }
 
         function renderDocument() {
             const container = document.getElementById('print-area');
-            const opsiLabels = ['A', 'B', 'C', 'D', 'E'];
-            const maxOpsi = parseInt(document.getElementById('input-opsi').value);
+            if (currentTab === 'naskah') container.innerHTML = buildNaskahHTML();
+            else if (currentTab === 'kisi') container.innerHTML = buildKisiHTML();
+            else if (currentTab === 'kartu') container.innerHTML = buildKartuHTML();
+            else if (currentTab === 'kunci') container.innerHTML = buildKunciHTML();
 
-            if (currentTab === 'naskah') {
-                let html = getKopHTML('');
-                const pgList = examData.questions.filter(q => q.tipe === 'PG');
-                const pgkList = examData.questions.filter(q => q.tipe === 'PGK');
-                const uraianList = examData.questions.filter(q => q.tipe === 'URAIAN');
-
-                let counter = 1;
-
-                if (pgList.length > 0) {
-                    html += `<h3 class="font-bold text-sm uppercase mb-3 underline">A. PILIHAN GANDA (Pilihlah satu jawaban yang paling tepat!)</h3>`;
-                    pgList.forEach(q => {
-                        html += renderQuestionBlock(q, counter++, examData.questions.indexOf(q), opsiLabels, maxOpsi);
-                    });
-                }
-
-                if (pgkList.length > 0) {
-                    html += `<h3 class="font-bold text-sm uppercase mt-6 mb-3 underline">B. PILIHAN GANDA KOMPLEKS (Pilihlah jawaban benar sesuai petunjuk!)</h3>`;
-                    pgkList.forEach(q => {
-                        html += renderQuestionBlock(q, counter++, examData.questions.indexOf(q), opsiLabels, maxOpsi, true);
-                    });
-                }
-
-                if (uraianList.length > 0) {
-                    html += `<h3 class="font-bold text-sm uppercase mt-6 mb-3 underline">C. URAIAN / ESAI (Jawablah pertanyaan berikut dengan jelas dan sistematis!)</h3>`;
-                    uraianList.forEach(q => {
-                        html += renderQuestionBlock(q, counter++, examData.questions.indexOf(q), opsiLabels, maxOpsi);
-                    });
-                }
-
-                container.innerHTML = html;
-
-            } else if (currentTab === 'kisi') {
-                let html = getKopHTML('KISI-KISI PENULISAN SOAL');
-                html += `
-                    <table class="w-full text-xs border-collapse border border-black">
-                        <thead>
-                            <tr class="bg-slate-200 text-center font-bold">
-                                <th class="border border-black p-2 w-10">No</th>
-                                <th class="border border-black p-2 w-1/5">Materi Pokok</th>
-                                <th class="border border-black p-2">Indikator Soal</th>
-                                <th class="border border-black p-2 w-28">Level Kognitif</th>
-                                <th class="border border-black p-2 w-24">Bentuk Soal</th>
-                                <th class="border border-black p-2 w-14">No. Soal</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                examData.questions.forEach((q, idx) => {
-                    html += `
-                        <tr>
-                            <td class="border border-black p-2 text-center">${idx + 1}</td>
-                            <td class="border border-black p-2 font-semibold">${q.materi}</td>
-                            <td class="border border-black p-2">${q.indikator}</td>
-                            <td class="border border-black p-2 text-center">${q.level}</td>
-                            <td class="border border-black p-2 text-center">${q.tipe}</td>
-                            <td class="border border-black p-2 text-center font-bold">${idx + 1}</td>
-                        </tr>
-                    `;
-                });
-                html += `</tbody></table>`;
-                container.innerHTML = html;
-
-            } else if (currentTab === 'kartu') {
-                let html = getKopHTML('KARTU SOAL HOTS & INSTRUMEN TELAAH');
-                examData.questions.forEach((q, idx) => {
-                    html += `
-                        <div class="border-2 border-black mb-5 text-xs break-inside-avoid">
-                            <div class="bg-slate-200 font-bold px-3 py-1.5 border-b border-black flex justify-between">
-                                <span>KARTU SOAL NOMOR ${idx + 1} (${q.tipe})</span>
-                                <span>LEVEL KOGNITIF: ${q.level}</span>
-                            </div>
-                            <div class="grid grid-cols-2 border-b border-black">
-                                <div class="p-2 border-r border-black"><b>Materi:</b> ${q.materi}</div>
-                                <div class="p-2"><b>Bobot Skor:</b> ${q.skor} Poin</div>
-                            </div>
-                            <div class="p-2 border-b border-black">
-                                <b>Indikator Soal:</b><br>${q.indikator}
-                            </div>
-                            <div class="p-3 border-b border-black bg-slate-50/50">
-                                <b>Rumusan Butir Soal:</b>
-                                ${q.stimulus ? `<div class="mt-1 p-2 border border-slate-400 italic bg-white">${q.stimulus}</div>` : ''}
-                                <div class="mt-2 font-semibold">${q.pertanyaan}</div>
-                                ${q.opsi && q.opsi.length > 0 ? `
-                                    <div class="mt-1.5 space-y-0.5 pl-3">
-                                        ${q.opsi.slice(0, maxOpsi).map((o, i) => `<div>${opsiLabels[i]}. ${o}</div>`).join('')}
-                                    </div>
-                                ` : ''}
-                            </div>
-                            <div class="grid grid-cols-3 bg-slate-100">
-                                <div class="p-2 border-r border-black"><b>Kunci Jawaban:</b> <span class="font-bold text-indigo-900">${q.kunci}</span></div>
-                                <div class="p-2 col-span-2"><b>Pembahasan:</b> ${q.pembahasan}</div>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = html;
-
-            } else if (currentTab === 'kunci') {
-                let html = getKopHTML('KUNCI JAWABAN, PEMBAHASAN & PEDOMAN PENSKORAN');
-                const totalSkor = examData.questions.reduce((acc, q) => acc + (parseInt(q.skor) || 10), 0);
-                html += `
-                    <div class="mb-4 p-3 border border-black bg-slate-50 text-xs">
-                        <b>Rumus Nilai Akhir:</b> Nilai = (Total Skor Perolehan / ${totalSkor}) × 100
-                    </div>
-                    <table class="w-full text-xs border-collapse border border-black">
-                        <thead>
-                            <tr class="bg-slate-200 font-bold text-center">
-                                <th class="border border-black p-2 w-12">No</th>
-                                <th class="border border-black p-2 w-20">Tipe</th>
-                                <th class="border border-black p-2 w-28">Kunci</th>
-                                <th class="border border-black p-2">Pembahasan / Rubrik Penilaian</th>
-                                <th class="border border-black p-2 w-16">Skor</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                examData.questions.forEach((q, idx) => {
-                    html += `
-                        <tr>
-                            <td class="border border-black p-2 text-center font-bold">${idx + 1}</td>
-                            <td class="border border-black p-2 text-center">${q.tipe}</td>
-                            <td class="border border-black p-2 text-center font-bold">${q.kunci}</td>
-                            <td class="border border-black p-2">${q.pembahasan}</td>
-                            <td class="border border-black p-2 text-center font-bold">${q.skor}</td>
-                        </tr>
-                    `;
-                });
-                html += `</tbody></table>`;
-                container.innerHTML = html;
-            }
-
-            lucide.createIcons();
+            if (window.lucide) window.lucide.createIcons();
             if (window.renderMathInElement && document.getElementById('check-latex').checked) {
                 renderMathInElement(container, {
-                    delimiters: [
-                        {left: '$$', right: '$$', display: true},
-                        {left: '$', right: '$', display: false}
-                    ]
+                    delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }]
                 });
             }
         }
 
-        function renderQuestionBlock(q, nomor, globalIdx, opsiLabels, maxOpsi, isComplex = false) {
-            let opsiHtml = '';
+        function renderQuestionBlock(q, nomor, globalIdx, opsiLabels, maxOpsi, isComplex) {
+            let opsiRows = '';
             if (q.opsi && q.opsi.length > 0) {
-                opsiHtml = `<div class="mt-2 space-y-1 pl-2">`;
-                q.opsi.slice(0, maxOpsi).forEach((opt, i) => {
-                    const marker = isComplex ? '☐' : `${opsiLabels[i]}.`;
-                    opsiHtml += `<div class="flex items-start gap-2"><span class="font-semibold min-w-[20px]">${marker}</span><span>${opt}</span></div>`;
-                });
-                opsiHtml += `</div>`;
+                opsiRows = '<table style="width: 100%; border: none; border-collapse: collapse; margin-top: 4px;">' +
+                    q.opsi.slice(0, maxOpsi).map((opt, i) => {
+                        const marker = isComplex ? '&#9744;' : (opsiLabels[i] + '.');
+                        return '<tr><td style="border: none; padding: 1px 4px 1px 0; width: 22px; vertical-align: top; font-weight: bold;">' + marker + '</td><td style="border: none; padding: 1px 0; vertical-align: top;">' + opt + '</td></tr>';
+                    }).join('') + '</table>';
             } else {
-                opsiHtml = `<div class="mt-3 border-b border-dotted border-slate-400 h-14"></div>`;
+                opsiRows = '<div style="margin-top: 10px; border-bottom: 1px dotted #64748b; height: 42px;"></div>';
             }
 
-            return `
-                <div class="mb-5 text-sm group relative rounded-lg p-1.5 hover:bg-indigo-50/40 transition">
-                    <div class="no-print opacity-0 group-hover:opacity-100 transition absolute right-2 top-1 flex gap-1 bg-white shadow-sm border border-slate-200 rounded-lg p-1">
-                        <button onclick="openEditModal(${globalIdx})" class="p-1 text-indigo-600 hover:bg-indigo-50 rounded" title="Edit Soal">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button onclick="deleteQuestion(${globalIdx})" class="p-1 text-rose-600 hover:bg-rose-50 rounded" title="Hapus Soal">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-
-                    <div class="flex items-start gap-2.5">
-                        <span class="font-bold min-w-[22px]">${nomor}.</span>
-                        <div class="flex-1">
-                            ${q.stimulus ? `<div class="mb-2 p-2.5 border border-black bg-slate-50/70 text-xs leading-relaxed text-justify">${q.stimulus}</div>` : ''}
-                            <div class="text-justify">${q.pertanyaan}</div>
-                            ${opsiHtml}
-                        </div>
-                    </div>
-                </div>
-            `;
+            return '<div class="group relative rounded-lg p-1 hover:bg-indigo-50/40 transition" style="margin-bottom: 12px; font-size: 11pt;">' +
+                '<div class="no-print opacity-0 group-hover:opacity-100 transition absolute right-2 top-1 flex gap-1 bg-white shadow-sm border border-slate-200 rounded-lg p-1">' +
+                '<button onclick="openEditModal(' + globalIdx + ')" class="p-1 text-indigo-600 hover:bg-indigo-50 rounded" title="Edit Soal"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>' +
+                '<button onclick="deleteQuestion(' + globalIdx + ')" class="p-1 text-rose-600 hover:bg-rose-50 rounded" title="Hapus Soal"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>' +
+                '<table style="width: 100%; border: none; border-collapse: collapse;"><tr>' +
+                '<td style="border: none; padding: 0 6px 0 0; width: 24px; vertical-align: top; font-weight: bold;">' + nomor + '.</td>' +
+                '<td style="border: none; padding: 0; vertical-align: top; text-align: justify;">' +
+                (q.stimulus ? '<div style="margin-bottom: 6px; padding: 6px 8px; border: 1px solid #000; background: #f8fafc; font-size: 10pt; text-align: justify;">' + q.stimulus + '</div>' : '') +
+                '<div>' + q.pertanyaan + '</div>' + opsiRows +
+                '</td></tr></table></div>';
         }
 
-        // Edit, Delete, Shuffle, Add Manual
         function openEditModal(idx) {
             const q = examData.questions[idx];
             document.getElementById('edit-index').value = idx;
@@ -1102,8 +975,7 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
             document.getElementById('edit-indikator').value = q.indikator;
             document.getElementById('edit-stimulus').value = q.stimulus || '';
             document.getElementById('edit-pertanyaan').value = q.pertanyaan;
-            document.getElementById('edit-opsi').value = (q.opsi || []).join('
-');
+            document.getElementById('edit-opsi').value = (q.opsi || []).join('\n');
             document.getElementById('edit-kunci').value = q.kunci;
             document.getElementById('edit-materi').value = q.materi;
             document.getElementById('edit-pembahasan').value = q.pembahasan;
@@ -1121,7 +993,7 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
             const idx = parseInt(document.getElementById('edit-index').value);
             const tipe = document.getElementById('edit-tipe').value;
             const opsiRaw = document.getElementById('edit-opsi').value.trim();
-            
+
             examData.questions[idx] = {
                 ...examData.questions[idx],
                 tipe: tipe,
@@ -1130,13 +1002,11 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
                 indikator: document.getElementById('edit-indikator').value,
                 stimulus: document.getElementById('edit-stimulus').value,
                 pertanyaan: document.getElementById('edit-pertanyaan').value,
-                opsi: tipe === 'URAIAN' ? [] : opsiRaw.split('
-').filter(line => line.trim() !== ''),
+                opsi: tipe === 'URAIAN' ? [] : opsiRaw.split('\n').filter(line => line.trim() !== ''),
                 kunci: document.getElementById('edit-kunci').value,
                 materi: document.getElementById('edit-materi').value,
                 pembahasan: document.getElementById('edit-pembahasan').value
             };
-
             closeEditModal();
             renderDocument();
         }
@@ -1173,82 +1043,113 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
                 [examData.questions[i], examData.questions[j]] = [examData.questions[j], examData.questions[i]];
             }
             renderDocument();
-            document.getElementById('status-text').textContent = `Urutan soal diacak menjadi PAKET ${paketKode}!`;
+            document.getElementById('status-text').textContent = "Urutan soal diacak menjadi PAKET " + paketKode + "!";
         }
 
-        // ================= MULTI-FORMAT EXPORT ENGINE =================
+        function formatMathForWord(htmlStr) {
+            // Bersihkan simbol LaTeX mentah agar terbaca rapi dan bersih di Microsoft Word tanpa tanda $
+            let clean = htmlStr;
+            clean = clean.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1/$2)');
+            clean = clean.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
+            clean = clean.replace(/\\text\{([^}]+)\}/g, '$1');
+            clean = clean.replace(/\\times/g, '×');
+            clean = clean.replace(/\\cdot/g, '·');
+            clean = clean.replace(/\\pm/g, '±');
+            clean = clean.replace(/\\leq/g, '≤');
+            clean = clean.replace(/\\geq/g, '≥');
+            clean = clean.replace(/\\neq/g, '≠');
+            clean = clean.replace(/\\approx/g, '≈');
+            clean = clean.replace(/\\Delta/g, 'Δ');
+            clean = clean.replace(/\\alpha/g, 'α');
+            clean = clean.replace(/\\beta/g, 'β');
+            clean = clean.replace(/\\theta/g, 'θ');
+            clean = clean.replace(/\\pi/g, 'π');
+            clean = clean.replace(/\\omega/g, 'ω');
+            clean = clean.replace(/\\lambda/g, 'λ');
+            clean = clean.replace(/\\mu/g, 'μ');
+            clean = clean.replace(/\\rho/g, 'ρ');
+            clean = clean.replace(/\\degree/g, '°');
+            clean = clean.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+            clean = clean.replace(/\^([0-9a-zA-Z\-]+)/g, '<sup>$1</sup>');
+            clean = clean.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+            clean = clean.replace(/_([0-9a-zA-Z]+)/g, '<sub>$1</sub>');
+            clean = clean.replace(/\$\$/g, '');
+            clean = clean.replace(/\$/g, '');
+            clean = clean.replace(/\\%/g, '%');
+            return clean;
+        }
+
+        function buildWordDocumentWrapper(bodyContent) {
+            const guru = document.getElementById('kop-guru').value;
+            const sekolah = document.getElementById('kop-sekolah').value;
+            const ttdBlock = '<table style="width: 100%; border: none; border-collapse: collapse; margin-top: 24px; font-size: 11pt;">' +
+                '<tr><td style="border: none; width: 60%;"></td><td style="border: none; width: 40%; text-align: left;">' +
+                'Mengetahui,<br>Guru Mata Pelajaran<br><br><br><br><b><u>' + guru + '</u></b><br>' + sekolah +
+                '</td></tr></table>';
+
+            return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+                "<head><meta charset='utf-8'><title>Perangkat Asesmen</title>" +
+                "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->" +
+                "<style>" +
+                "@page Section1 { size: 21.0cm 29.7cm; margin: 1.5cm 1.5cm 1.5cm 1.5cm; mso-header-margin: 1.0cm; mso-footer-margin: 1.0cm; }" +
+                "div.Section1 { page: Section1; }" +
+                "body { font-family: 'Times New Roman', serif; font-size: 11pt; line-height: 1.35; color: #000000; }" +
+                "p, div { margin-top: 0pt; margin-bottom: 4pt; }" +
+                ".no-print { display: none !important; }" +
+                "</style></head><body><div class='Section1'>" +
+                formatMathForWord(bodyContent) + ttdBlock +
+                "</div></body></html>";
+        }
+
         function exportToWord() {
-            const content = document.getElementById('print-area').innerHTML;
+            let content = '';
+            if (currentTab === 'naskah') content = buildNaskahHTML();
+            else if (currentTab === 'kisi') content = buildKisiHTML();
+            else if (currentTab === 'kartu') content = buildKartuHTML();
+            else if (currentTab === 'kunci') content = buildKunciHTML();
+
             const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
-            const header = `
-                <html xmlns:o='urn:schemas-microsoft-com:office:office' 
-                      xmlns:w='urn:schemas-microsoft-com:office:word' 
-                      xmlns='http://www.w3.org/TR/REC-html40'>
-                <head><meta charset='utf-8'><title>Export Soal</title>
-                <style>
-                    body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.4; }
-                    table { border-collapse: collapse; width: 100%; margin-bottom: 12pt; }
-                    td, th { border: 1px solid #000; padding: 5pt; vertical-align: top; }
-                    .no-print { display: none; }
-                </style>
-                </head><body>
-            `;
-            const footer = "</body></html>";
-            const blob = new Blob(['﻿', header + content + footer], { type: 'application/msword' });
-            downloadBlob(blob, `Perangkat_Soal_${mapel}_${currentTab.toUpperCase()}.doc`);
+            const fullDoc = buildWordDocumentWrapper(content);
+            const blob = new Blob(['\ufeff', fullDoc], { type: 'application/msword' });
+            downloadBlob(blob, "Perangkat_Soal_" + mapel + "_" + currentTab.toUpperCase() + ".doc");
+        }
+
+        function exportAllBundleWord() {
+            const pageBreak = "<br clear='all' style='page-break-before:always; mso-break-type:section-break' />";
+            const allContent = buildNaskahHTML() + pageBreak + buildKisiHTML() + pageBreak + buildKartuHTML() + pageBreak + buildKunciHTML();
+            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const fullDoc = buildWordDocumentWrapper(allContent);
+            const blob = new Blob(['\ufeff', fullDoc], { type: 'application/msword' });
+            downloadBlob(blob, "PAKET_LENGKAP_4in1_" + mapel + ".doc");
         }
 
         function exportToExcel() {
             const wb = XLSX.utils.book_new();
             const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
-
             const kisiRows = examData.questions.map((q, i) => ({
-                "No": i + 1,
-                "Tipe Soal": q.tipe,
-                "Materi Pokok": q.materi,
-                "Indikator Soal": q.indikator,
-                "Level Kognitif": q.level,
-                "Stimulus": q.stimulus || "-",
-                "Pertanyaan": q.pertanyaan,
-                "Opsi A": q.opsi[0] || "-",
-                "Opsi B": q.opsi[1] || "-",
-                "Opsi C": q.opsi[2] || "-",
-                "Opsi D": q.opsi[3] || "-",
-                "Opsi E": q.opsi[4] || "-",
-                "Kunci Jawaban": q.kunci,
-                "Skor": q.skor,
-                "Pembahasan": q.pembahasan
+                "No": i + 1, "Tipe Soal": q.tipe, "Materi Pokok": q.materi, "Indikator Soal": q.indikator,
+                "Level Kognitif": q.level, "Stimulus": q.stimulus || "-", "Pertanyaan": q.pertanyaan,
+                "Opsi A": q.opsi[0] || "-", "Opsi B": q.opsi[1] || "-", "Opsi C": q.opsi[2] || "-",
+                "Opsi D": q.opsi[3] || "-", "Opsi E": q.opsi[4] || "-", "Kunci Jawaban": q.kunci,
+                "Skor": q.skor, "Pembahasan": q.pembahasan
             }));
-
             const ws1 = XLSX.utils.json_to_sheet(kisiRows);
             XLSX.utils.book_append_sheet(wb, ws1, "Bank_Soal_dan_Kisi");
-            XLSX.writeFile(wb, `Bank_Soal_KisiKisi_${mapel}.xlsx`);
+            XLSX.writeFile(wb, "Bank_Soal_KisiKisi_" + mapel + ".xlsx");
         }
 
         function exportToHTML() {
             const content = document.getElementById('print-area').innerHTML;
             const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
-            const fullHtml = `<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<title>Naskah Soal - ${mapel}</title>
-<script src="https://cdn.tailwindcss.com"><\/script>
-<style>
-  body { font-family: 'Times New Roman', serif; max-width: 850px; margin: 20px auto; padding: 20px; }
-  .no-print { display: none; }
-</style>
-</head>
-<body>${content}</body>
-</html>`;
-            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-            downloadBlob(blob, `Naskah_${mapel}_${currentTab}.html`);
+            const fullHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Naskah Soal - ' + mapel + '</title><style>body { font-family: "Times New Roman", serif; max-width: 850px; margin: 20px auto; padding: 20px; } .no-print { display: none; }</style></head><body>' + content + '</body></html>';
+            downloadBlob(new Blob([fullHtml], { type: 'text/html;charset=utf-8' }), "Naskah_" + mapel + "_" + currentTab + ".html");
         }
 
         function exportToJSON() {
             const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
             const exportObj = {
                 metadata: {
+                    kurikulum: document.getElementById('input-kurikulum').value,
                     sekolah: document.getElementById('kop-sekolah').value,
                     ujian: document.getElementById('kop-ujian').value,
                     mapel: document.getElementById('input-mapel').value,
@@ -1257,72 +1158,42 @@ Pastikan Anda menyalin seluruh jawaban kode dari awal { sampai akhir }.");
                 },
                 questions: examData.questions
             };
-            const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
-            downloadBlob(blob, `CBT_Soal_${mapel}.json`);
+            downloadBlob(new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' }), "CBT_Soal_" + mapel + ".json");
         }
 
         function exportToGift() {
             const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            let giftText = `// Export Moodle GIFT Format - ${document.getElementById('input-mapel').value}
-
-`;
-
+            let giftText = "// Export Moodle GIFT Format - " + document.getElementById('input-mapel').value + "\n\n";
             examData.questions.forEach((q, idx) => {
                 const fullQ = (q.stimulus ? q.stimulus + " " : "") + q.pertanyaan;
-                giftText += `::Soal ${idx + 1}:: ${fullQ} {
-`;
+                giftText += "::Soal " + (idx + 1) + ":: " + fullQ + " {\n";
                 if (q.tipe === 'PG' && q.opsi.length > 0) {
                     q.opsi.forEach((opt, i) => {
                         const prefix = labels[i] === q.kunci.toUpperCase() ? '=' : '~';
-                        giftText += `  ${prefix}${opt}
-`;
+                        giftText += "  " + prefix + opt + "\n";
                     });
                 } else if (q.tipe === 'URAIAN') {
-                    giftText += `  #${q.pembahasan}
-`;
+                    giftText += "  #" + q.pembahasan + "\n";
                 }
-                giftText += `}
-
-`;
+                giftText += "}\n\n";
             });
-
-            const blob = new Blob([giftText], { type: 'text/plain;charset=utf-8' });
-            downloadBlob(blob, `Moodle_GIFT_${mapel}.txt`);
+            downloadBlob(new Blob([giftText], { type: 'text/plain;charset=utf-8' }), "Moodle_GIFT_" + mapel + ".txt");
         }
 
         function copyMarkdown() {
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            let md = `# ${document.getElementById('kop-ujian').value}
-`;
-            md += `**Mata Pelajaran:** ${document.getElementById('input-mapel').value} | **Kelas:** ${document.getElementById('input-kelas').value}
-
----
-
-`;
-            
+            let md = "# " + document.getElementById('kop-ujian').value + "\n**Mata Pelajaran:** " + document.getElementById('input-mapel').value + " | **Kelas:** " + document.getElementById('input-kelas').value + "\n\n---\n\n";
             examData.questions.forEach((q, idx) => {
-                md += `**${idx + 1}.** `;
-                if (q.stimulus) md += `> ${q.stimulus}
-
-`;
-                md += `${q.pertanyaan}
-`;
+                md += "**" + (idx + 1) + ".** ";
+                if (q.stimulus) md += "> " + q.stimulus + "\n\n";
+                md += q.pertanyaan + "\n";
                 if (q.opsi && q.opsi.length > 0) {
-                    q.opsi.forEach((o, i) => {
-                        md += `- ${labels[i]}. ${o}
-`;
-                    });
+                    q.opsi.forEach((o, i) => { md += "- " + labels[i] + ". " + o + "\n"; });
                 }
-                md += `
-*Kunci: ${q.kunci} | Level: ${q.level}*
-
-`;
+                md += "\n*Kunci: " + q.kunci + " | Level: " + q.level + "*\n\n";
             });
-
-            navigator.clipboard.writeText(md).then(() => {
-                alert("Naskah soal dalam format Markdown berhasil disalin ke clipboard!");
-            });
+            navigator.clipboard.writeText(md).then(() => { alert("Naskah soal berhasil disalin ke clipboard!"); });
         }
 
         function downloadBlob(blob, filename) {
