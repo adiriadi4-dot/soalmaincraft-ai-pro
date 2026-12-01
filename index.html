@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SoalCraft AI Pro v3 — Generator Soal, Kisi-Kisi & Kartu Soal Otomatis</title>
+    <title>SoalCraft AI Pro v3.2 — Generator Soal, Kisi-Kisi & Kartu Soal Otomatis</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -37,7 +37,7 @@
                 <div class="bg-indigo-600 p-3.5 rounded-2xl shadow-lg mb-3">
                     <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
                 </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">SoalCraft <span class="text-indigo-600">AI Pro</span> <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full align-middle">v3.0</span></h1>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">SoalCraft <span class="text-indigo-600">AI Pro</span> <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full align-middle">v3.2</span></h1>
                 <p class="text-xs text-slate-500 mt-1">Aplikasi Generator Asesmen Kurikulum Merdeka (Deep Learning), KBC Kemenag, Kisi-Kisi & Kartu Soal</p>
             </div>
 
@@ -164,20 +164,92 @@
                             <option value="Standar Asesmen Nasional / AKM (Literasi & Numerasi)">Standar Asesmen Nasional / AKM (Literasi & Numerasi)</option>
                         </select>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Mata Pelajaran</label>
-                            <input type="text" id="input-mapel" value="Ilmu Pengetahuan Alam (Fisika)" oninput="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <select id="select-mapel" onchange="handleMapelSelect()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white text-xs font-semibold text-slate-800">
+                                <optgroup label="Mata Pelajaran Umum & Wajib">
+                                    <option value="Pendidikan Agama Islam dan Budi Pekerti">Pendidikan Agama Islam & Budi Pekerti</option>
+                                    <option value="Pendidikan Agama Kristen dan Budi Pekerti">Pendidikan Agama Kristen & Budi Pekerti</option>
+                                    <option value="Pendidikan Agama Katolik dan Budi Pekerti">Pendidikan Agama Katolik & Budi Pekerti</option>
+                                    <option value="Pendidikan Agama Hindu dan Budi Pekerti">Pendidikan Agama Hindu & Budi Pekerti</option>
+                                    <option value="Pendidikan Agama Buddha dan Budi Pekerti">Pendidikan Agama Buddha & Budi Pekerti</option>
+                                    <option value="Pendidikan Pancasila">Pendidikan Pancasila (PPKn)</option>
+                                    <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                    <option value="Matematika (Umum)">Matematika (Umum)</option>
+                                    <option value="Matematika Tingkat Lanjut">Matematika Tingkat Lanjut</option>
+                                    <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                    <option value="Bahasa Inggris Tingkat Lanjut">Bahasa Inggris Tingkat Lanjut</option>
+                                    <option value="Sejarah">Sejarah</option>
+                                    <option value="Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)">PJOK (Penjasorkes)</option>
+                                    <option value="Informatika">Informatika / TIK</option>
+                                    <option value="Koding dan Kecerdasan Artifisial (KKA)">Koding & Kecerdasan Artifisial (KKA)</option>
+                                </optgroup>
+                                <optgroup label="Rumpun IPA & MIPA">
+                                    <option value="Ilmu Pengetahuan Alam (IPA Terpadu)">IPA Terpadu (SD/SMP)</option>
+                                    <option value="Fisika" selected>Fisika</option>
+                                    <option value="Kimia">Kimia</option>
+                                    <option value="Biologi">Biologi</option>
+                                </optgroup>
+                                <optgroup label="Rumpun IPS & Humaniora">
+                                    <option value="Ilmu Pengetahuan Sosial (IPS Terpadu)">IPS Terpadu (SD/SMP)</option>
+                                    <option value="Ekonomi">Ekonomi</option>
+                                    <option value="Sosiologi">Sosiologi</option>
+                                    <option value="Geografi">Geografi</option>
+                                    <option value="Antropologi">Antropologi</option>
+                                </optgroup>
+                                <optgroup label="Seni Budaya, Prakarya & Bahasa">
+                                    <option value="Seni Budaya (Seni Rupa)">Seni Budaya (Seni Rupa)</option>
+                                    <option value="Seni Budaya (Seni Musik)">Seni Budaya (Seni Musik)</option>
+                                    <option value="Seni Budaya (Seni Tari)">Seni Budaya (Seni Tari)</option>
+                                    <option value="Seni Budaya (Seni Teater)">Seni Budaya (Seni Teater)</option>
+                                    <option value="Prakarya dan Kewirausahaan (PKWU)">Prakarya & Kewirausahaan (PKWU)</option>
+                                    <option value="Bahasa Arab">Bahasa Arab</option>
+                                    <option value="Bahasa Jepang">Bahasa Jepang</option>
+                                    <option value="Bahasa Mandarin">Bahasa Mandarin</option>
+                                    <option value="Bahasa Jerman">Bahasa Jerman</option>
+                                    <option value="Bahasa Prancis">Bahasa Prancis</option>
+                                    <option value="Bahasa Daerah / Muatan Lokal">Bahasa Daerah / Muatan Lokal</option>
+                                </optgroup>
+                                <optgroup label="Rumpun PAI Madrasah (Kemenag)">
+                                    <option value="Al-Qur'an Hadis">Al-Qur'an Hadis</option>
+                                    <option value="Akidah Akhlak">Akidah Akhlak</option>
+                                    <option value="Fikih">Fikih</option>
+                                    <option value="Sejarah Kebudayaan Islam (SKI)">Sejarah Kebudayaan Islam (SKI)</option>
+                                    <option value="Ilmu Tafsir">Ilmu Tafsir</option>
+                                    <option value="Ilmu Hadis">Ilmu Hadis</option>
+                                    <option value="Ushul Fikih">Ushul Fikih</option>
+                                </optgroup>
+                                <optgroup label="Kejuruan SMK & Lainnya">
+                                    <option value="Dasar-Dasar Kejuruan / Konsentrasi Keahlian SMK">Konsentrasi Keahlian SMK</option>
+                                    <option value="Projek IPAS (SMK)">Projek IPAS (SMK)</option>
+                                    <option value="Bimbingan dan Konseling (BK)">Bimbingan dan Konseling (BK)</option>
+                                    <option value="__CUSTOM__">+ Ketik Mata Pelajaran Lainnya...</option>
+                                </optgroup>
+                            </select>
+                            <input type="text" id="input-mapel" value="Fisika" oninput="renderDocument()" placeholder="Ketik nama mata pelajaran..." class="hidden mt-1.5 w-full px-3 py-1.5 border border-indigo-400 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-xs font-semibold">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Jenjang / Fase / Kelas</label>
-                            <select id="input-kelas" onchange="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-                                <option value="SD / MI / Fase B (Kelas IV)">SD / MI / Fase B (Kelas IV)</option>
-                                <option value="SD / MI / Fase C (Kelas VI)">SD / MI / Fase C (Kelas VI)</option>
-                                <option value="SMP / MTs / Fase D (Kelas IX)">SMP / MTs / Fase D (Kelas IX)</option>
-                                <option value="SMA / MA / Fase E (Kelas X)" selected>SMA / MA / Fase E (Kelas X)</option>
-                                <option value="SMA / MA / Fase F (Kelas XI)">SMA / MA / Fase F (Kelas XI)</option>
-                                <option value="SMA / MA / Fase F (Kelas XII)">SMA / MA / Fase F (Kelas XII)</option>
+                            <select id="input-kelas" onchange="renderDocument()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white text-xs font-semibold text-slate-800">
+                                <optgroup label="SD / MI (Pendidikan Dasar)">
+                                    <option value="SD / MI / Fase A (Kelas I)">SD / MI / Fase A (Kelas I)</option>
+                                    <option value="SD / MI / Fase A (Kelas II)">SD / MI / Fase A (Kelas II)</option>
+                                    <option value="SD / MI / Fase B (Kelas III)">SD / MI / Fase B (Kelas III)</option>
+                                    <option value="SD / MI / Fase B (Kelas IV)">SD / MI / Fase B (Kelas IV)</option>
+                                    <option value="SD / MI / Fase C (Kelas V)">SD / MI / Fase C (Kelas V)</option>
+                                    <option value="SD / MI / Fase C (Kelas VI)">SD / MI / Fase C (Kelas VI)</option>
+                                </optgroup>
+                                <optgroup label="SMP / MTs (Pendidikan Menengah Pertama)">
+                                    <option value="SMP / MTs / Fase D (Kelas VII)">SMP / MTs / Fase D (Kelas VII)</option>
+                                    <option value="SMP / MTs / Fase D (Kelas VIII)">SMP / MTs / Fase D (Kelas VIII)</option>
+                                    <option value="SMP / MTs / Fase D (Kelas IX)">SMP / MTs / Fase D (Kelas IX)</option>
+                                </optgroup>
+                                <optgroup label="SMA / MA / SMK (Pendidikan Menengah Atas)">
+                                    <option value="SMA / MA / SMK / Fase E (Kelas X)" selected>SMA / MA / SMK / Fase E (Kelas X)</option>
+                                    <option value="SMA / MA / SMK / Fase F (Kelas XI)">SMA / MA / SMK / Fase F (Kelas XI)</option>
+                                    <option value="SMA / MA / SMK / Fase F (Kelas XII)">SMA / MA / SMK / Fase F (Kelas XII)</option>
+                                </optgroup>
                             </select>
                         </div>
                     </div>
@@ -329,7 +401,7 @@
                     <b>Cara Kerja Gratis Tanpa API Key:</b><br>
                     1. Klik <b>Salin Prompt Otomatis</b> di bawah ini.<br>
                     2. Tempel ke <b>Gemini (gemini.google.com)</b> atau <b>ChatGPT</b> versi gratis.<br>
-                    3. Salin seluruh jawaban dari AI tersebut (boleh langsung klik tombol <i>Copy</i> di Gemini/ChatGPT), lalu tempel ke kotak Langkah 2 dan klik <b>Terapkan ke Lembar Ujian</b>.
+                    3. Salin jawaban kode dari AI (gunakan tombol <b>Salin / Copy</b> di pojok kotak kode AI), lalu tempel ke Langkah 2 dan klik <b>Terapkan ke Lembar Ujian</b>.
                 </div>
                 <div>
                     <div class="flex justify-between items-center mb-1">
@@ -347,7 +419,7 @@
                             <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i> Tempel Otomatis
                         </button>
                     </div>
-                    <textarea id="paste-json-box" rows="5" placeholder='Tempel hasil jawaban dari Gemini/ChatGPT di sini (sistem otomatis membersihkan teks pengantar & rumus LaTeX)...' class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-[11px] focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    <textarea id="paste-json-box" rows="5" placeholder='Tempel hasil jawaban dari Gemini/ChatGPT di sini...' class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-[11px] focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button onclick="closeDualEngineModal()" class="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Tutup</button>
@@ -517,6 +589,20 @@
             ]
         };
 
+        function handleMapelSelect() {
+            const select = document.getElementById('select-mapel');
+            const customInput = document.getElementById('input-mapel');
+            if (select.value === '__CUSTOM__') {
+                customInput.classList.remove('hidden');
+                customInput.value = '';
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = select.value;
+            }
+            renderDocument();
+        }
+
         function initApp() {
             if (window.lucide) { window.lucide.createIcons(); }
             checkAuthStatus();
@@ -609,7 +695,7 @@
 
         function buildPromptText() {
             const kurikulum = document.getElementById('input-kurikulum').value;
-            const mapel = document.getElementById('input-mapel').value;
+            const mapel = document.getElementById('input-mapel').value || document.getElementById('select-mapel').value;
             const kelas = document.getElementById('input-kelas').value;
             const topik = document.getElementById('input-topik').value;
             const materi = document.getElementById('input-materi').value;
@@ -667,12 +753,19 @@
             }
         }
 
+        function decodeHtmlEntities(str) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = str;
+            return txt.value;
+        }
+
         function sanitizeAndParseAIJSON(inputText) {
             let text = inputText.trim();
-            // Hapus blok markdown ```json ... ```
+            text = decodeHtmlEntities(text);
+            text = text.replace(/&#x20;/gi, ' ').replace(/&nbsp;/gi, ' ');
+            text = text.replace(/\\\s*\n/g, '\n').replace(/\\\s*([}\]])/g, '$1');
             text = text.replace(/```json/gi, '').replace(/```/g, '').trim();
 
-            // Ekstrak bagian mulai dari { pertama hingga } terakhir
             const firstBrace = text.indexOf('{');
             const lastBrace = text.lastIndexOf('}');
             if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
@@ -680,21 +773,18 @@
             }
             text = text.substring(firstBrace, lastBrace + 1);
 
-            // Coba parse langsung terlebih dahulu
             try {
                 return JSON.parse(text);
             } catch (e1) {
-                // Perbaikan otomatis masalah umum JSON dari Gemini/ChatGPT:
-                // 1. Hapus trailing comma sebelum } atau ]
-                let fixed = text.replace(/,\s*([}\]])/g, '$1');
-                // 2. Perbaiki single backslash LaTeX yang tidak di-escape (\frac, \text, \sqrt, \alpha, \beta, \times, \Delta, \pi, \theta, \omega, \lambda, \mu, \rho, \sigma, \degree, \cdot, \approx, \leq, \geq, \neq, \pm, \sin, \cos, \tan, \log, \ln, \sum, \int)
-                fixed = fixed.replace(/\\(?!["\\/bfnrtu])/g, '\\\\');
-                // 3. Ganti newline mentah di dalam string dengan spasi
-                fixed = fixed.replace(/[\r\n]+/g, ' ');
+                let fixed = text
+                    .replace(/,\s*([}\]])/g, '$1')
+                    .replace(/\\(?!["\\/bfnrtu])/g, '\\\\')
+                    .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
+                    .replace(/[\r\n]+/g, ' ');
                 try {
                     return JSON.parse(fixed);
                 } catch (e2) {
-                    throw new Error("Struktur JSON dari AI terpotong atau tidak lengkap. Coba minta AI mengulangi atau kurangi jumlah soal per sesi (misal 5-10 soal per generate). Detail: " + e2.message);
+                    throw new Error("Format jawaban AI belum lengkap atau terpotong di tengah jalan. Pastikan menyalin dari tanda { paling atas sampai tanda } paling bawah. Detail: " + e2.message);
                 }
             }
         }
@@ -718,7 +808,6 @@
                 }
 
                 if (questionsList && questionsList.length > 0) {
-                    // Normalisasi field agar selalu lengkap
                     examData.questions = questionsList.map((q, idx) => ({
                         id: q.id || (idx + 1),
                         tipe: (q.tipe || "PG").toUpperCase(),
@@ -836,6 +925,12 @@
             renderDocument();
         }
 
+        function getActiveMapel() {
+            const customVal = document.getElementById('input-mapel').value.trim();
+            const selectVal = document.getElementById('select-mapel').value;
+            return selectVal === '__CUSTOM__' ? (customVal || 'Mata Pelajaran') : selectVal;
+        }
+
         function getKopHTML(judulDokumen) {
             const yayasan = document.getElementById('kop-yayasan').value;
             const sekolah = document.getElementById('kop-sekolah').value;
@@ -843,7 +938,7 @@
             const ta = document.getElementById('kop-ta').value;
             const waktu = document.getElementById('kop-waktu').value;
             const guru = document.getElementById('kop-guru').value;
-            const mapel = document.getElementById('input-mapel').value;
+            const mapel = getActiveMapel();
             const kelas = document.getElementById('input-kelas').value;
             const kurikulum = document.getElementById('input-kurikulum').value.split('—')[0].trim();
 
@@ -1047,7 +1142,6 @@
         }
 
         function formatMathForWord(htmlStr) {
-            // Bersihkan simbol LaTeX mentah agar terbaca rapi dan bersih di Microsoft Word tanpa tanda $
             let clean = htmlStr;
             clean = clean.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1/$2)');
             clean = clean.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
@@ -1108,7 +1202,7 @@
             else if (currentTab === 'kartu') content = buildKartuHTML();
             else if (currentTab === 'kunci') content = buildKunciHTML();
 
-            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const mapel = getActiveMapel().replace(/[^a-z0-9]/gi, '_');
             const fullDoc = buildWordDocumentWrapper(content);
             const blob = new Blob(['\ufeff', fullDoc], { type: 'application/msword' });
             downloadBlob(blob, "Perangkat_Soal_" + mapel + "_" + currentTab.toUpperCase() + ".doc");
@@ -1117,7 +1211,7 @@
         function exportAllBundleWord() {
             const pageBreak = "<br clear='all' style='page-break-before:always; mso-break-type:section-break' />";
             const allContent = buildNaskahHTML() + pageBreak + buildKisiHTML() + pageBreak + buildKartuHTML() + pageBreak + buildKunciHTML();
-            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const mapel = getActiveMapel().replace(/[^a-z0-9]/gi, '_');
             const fullDoc = buildWordDocumentWrapper(allContent);
             const blob = new Blob(['\ufeff', fullDoc], { type: 'application/msword' });
             downloadBlob(blob, "PAKET_LENGKAP_4in1_" + mapel + ".doc");
@@ -1125,7 +1219,7 @@
 
         function exportToExcel() {
             const wb = XLSX.utils.book_new();
-            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const mapel = getActiveMapel().replace(/[^a-z0-9]/gi, '_');
             const kisiRows = examData.questions.map((q, i) => ({
                 "No": i + 1, "Tipe Soal": q.tipe, "Materi Pokok": q.materi, "Indikator Soal": q.indikator,
                 "Level Kognitif": q.level, "Stimulus": q.stimulus || "-", "Pertanyaan": q.pertanyaan,
@@ -1140,19 +1234,19 @@
 
         function exportToHTML() {
             const content = document.getElementById('print-area').innerHTML;
-            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const mapel = getActiveMapel().replace(/[^a-z0-9]/gi, '_');
             const fullHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Naskah Soal - ' + mapel + '</title><style>body { font-family: "Times New Roman", serif; max-width: 850px; margin: 20px auto; padding: 20px; } .no-print { display: none; }</style></head><body>' + content + '</body></html>';
             downloadBlob(new Blob([fullHtml], { type: 'text/html;charset=utf-8' }), "Naskah_" + mapel + "_" + currentTab + ".html");
         }
 
         function exportToJSON() {
-            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const mapel = getActiveMapel().replace(/[^a-z0-9]/gi, '_');
             const exportObj = {
                 metadata: {
                     kurikulum: document.getElementById('input-kurikulum').value,
                     sekolah: document.getElementById('kop-sekolah').value,
                     ujian: document.getElementById('kop-ujian').value,
-                    mapel: document.getElementById('input-mapel').value,
+                    mapel: getActiveMapel(),
                     kelas: document.getElementById('input-kelas').value,
                     paket: paketKode
                 },
@@ -1162,9 +1256,9 @@
         }
 
         function exportToGift() {
-            const mapel = document.getElementById('input-mapel').value.replace(/[^a-z0-9]/gi, '_');
+            const mapel = getActiveMapel().replace(/[^a-z0-9]/gi, '_');
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            let giftText = "// Export Moodle GIFT Format - " + document.getElementById('input-mapel').value + "\n\n";
+            let giftText = "// Export Moodle GIFT Format - " + getActiveMapel() + "\n\n";
             examData.questions.forEach((q, idx) => {
                 const fullQ = (q.stimulus ? q.stimulus + " " : "") + q.pertanyaan;
                 giftText += "::Soal " + (idx + 1) + ":: " + fullQ + " {\n";
@@ -1183,7 +1277,7 @@
 
         function copyMarkdown() {
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            let md = "# " + document.getElementById('kop-ujian').value + "\n**Mata Pelajaran:** " + document.getElementById('input-mapel').value + " | **Kelas:** " + document.getElementById('input-kelas').value + "\n\n---\n\n";
+            let md = "# " + document.getElementById('kop-ujian').value + "\n**Mata Pelajaran:** " + getActiveMapel() + " | **Kelas:** " + document.getElementById('input-kelas').value + "\n\n---\n\n";
             examData.questions.forEach((q, idx) => {
                 md += "**" + (idx + 1) + ".** ";
                 if (q.stimulus) md += "> " + q.stimulus + "\n\n";
